@@ -1,1117 +1,574 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Joan Espasa - Ingeniero de Datos especializado en GCP, dbt y Airflow. Deportista de resistencia con objetivos de maratón e Ironman.">
-    <meta name="keywords" content="ingeniero de datos, data engineer, GCP, dbt, Airflow, maratón, Ironman, ciencia de datos">
-    <title>Joan Espasa | Ingeniero de Datos</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary: #2c3e50;
-            --secondary: #3498db;
-            --accent: #e74c3c;
-            --light: #ecf0f1;
-            --dark: #2c3e50;
-            --text: #333;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            line-height: 1.6;
-            color: var(--text);
-            background-color: #f9f9f9;
-        }
-        
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        header {
-            background: var(--primary);
-            color: white;
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-        
-        .nav-links li {
-            margin-left: 2rem;
-        }
-        
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        .nav-links a:hover {
-            color: var(--secondary);
-        }
-        
-        .hamburger {
-            display: none;
-            cursor: pointer;
-            background: transparent;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-        }
-        
-        .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            text-align: center;
-            padding: 180px 0 100px;
-            margin-top: 70px;
-        }
-        
-        .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .profile-image {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid white;
-            margin-bottom: 25px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .hero h1 {
-            font-size: 3.2rem;
-            margin-bottom: 1rem;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
-        }
-        
-        .hero p {
-            font-size: 1.4rem;
-            margin: 0 auto 2rem;
-            max-width: 600px;
-        }
-        
-        .btn {
-            display: inline-block;
-            padding: 14px 35px;
-            background: var(--accent);
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            text-decoration: none;
-            transition: all 0.3s;
-            font-size: 1.1rem;
-            margin: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        
-        .btn:hover {
-            background: #c0392b;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
-        }
-        
-        .btn-outline {
-            background: transparent;
-            border: 2px solid white;
-        }
-        
-        .btn-outline:hover {
-            background: white;
-            color: var(--primary);
-        }
-        
-        section {
-            padding: 80px 0;
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-            position: relative;
-        }
-        
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background: var(--secondary);
-            margin: 15px auto;
-        }
-        
-        .about-content {
-            display: flex;
-            align-items: center;
-            gap: 50px;
-        }
-        
-        .about-text {
-            flex: 1;
-        }
-        
-        .about-image {
-            flex: 1;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-        
-        .about-image img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 10px;
-            transition: transform 0.3s;
-        }
-        
-        .about-image img:hover {
-            transform: scale(1.03);
-        }
-        
-        .timeline {
-            position: relative;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        
-        .timeline::after {
-            content: '';
-            position: absolute;
-            width: 6px;
-            background: var(--light);
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            margin-left: -3px;
-        }
-        
-        .timeline-item {
-            padding: 10px 40px;
-            position: relative;
-            width: 50%;
-            box-sizing: border-box;
-        }
-        
-        .timeline-item:nth-child(odd) {
-            left: 0;
-        }
-        
-        .timeline-item:nth-child(even) {
-            left: 50%;
-        }
-        
-        .timeline-content {
-            padding: 25px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            position: relative;
-            transition: transform 0.3s;
-        }
-        
-        .timeline-content:hover {
-            transform: translateY(-5px);
-        }
-        
-        .timeline-content::before {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: var(--secondary);
-            border-radius: 50%;
-            top: 30px;
-            right: -10px;
-            z-index: 1;
-        }
-        
-        .timeline-item:nth-child(even) .timeline-content::before {
-            left: -10px;
-            right: auto;
-        }
-        
-        .company {
-            color: var(--secondary);
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-        
-        .job-date {
-            color: #777;
-            font-style: italic;
-            margin-bottom: 15px;
-            display: block;
-        }
-        
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 15px;
-        }
-        
-        .tech-pill {
-            background: var(--light);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            color: var(--dark);
-        }
-        
-        .education-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-        
-        .education-card {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            position: relative;
-            transition: transform 0.3s;
-        }
-        
-        .education-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .education-card h3 {
-            color: var(--secondary);
-            margin-bottom: 10px;
-        }
-        
-        .education-date {
-            color: #777;
-            font-style: italic;
-            margin-bottom: 15px;
-            display: block;
-        }
-        
-        .education-grade {
-            background: var(--light);
-            display: inline-block;
-            padding: 5px 15px;
-            border-radius: 20px;
-            margin-top: 10px;
-            font-weight: bold;
-            color: var(--dark);
-        }
-        
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 30px;
-        }
-        
-        .project-card {
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-        
-        .project-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .project-image {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            transition: transform 0.5s;
-        }
-        
-        .project-card:hover .project-image {
-            transform: scale(1.05);
-        }
-        
-        .project-info {
-            padding: 25px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .project-info h3 {
-            color: var(--secondary);
-            margin-bottom: 15px;
-            font-size: 1.4rem;
-        }
-        
-        .project-info p {
-            margin-bottom: 20px;
-            flex-grow: 1;
-        }
-        
-        .project-type {
-            display: inline-block;
-            background: var(--primary);
-            color: white;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-bottom: 15px;
-        }
-        
-        .sports-achievements {
-            background: var(--light);
-        }
-        
-        .achievement-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        
-        .achievement-card {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            transition: transform 0.3s;
-        }
-        
-        .achievement-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .achievement-icon {
-            font-size: 2.5rem;
-            color: var(--secondary);
-            margin-bottom: 20px;
-        }
-        
-        .countdown {
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
-            color: white;
-            text-align: center;
-            padding: 60px 0;
-            margin-top: 50px;
-        }
-        
-        .countdown h2 {
-            color: white;
-            margin-bottom: 20px;
-        }
-        
-        .countdown-container {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-            flex-wrap: wrap;
-        }
-        
-        .countdown-item {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 20px;
-            border-radius: 8px;
-            min-width: 100px;
-        }
-        
-        .countdown-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-        
-        .contact-form {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 500;
-        }
-        
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-family: inherit;
-            transition: border-color 0.3s;
-        }
-        
-        .form-group input:focus,
-        .form-group textarea:focus {
-            border-color: var(--secondary);
-            outline: none;
-        }
-        
-        .form-group textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-        
-        footer {
-            background: var(--dark);
-            color: white;
-            padding: 50px 0 20px;
-            text-align: center;
-        }
-        
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .social-links a {
-            color: white;
-            font-size: 1.5rem;
-            transition: color 0.3s, transform 0.3s;
-        }
-        
-        .social-links a:hover {
-            color: var(--secondary);
-            transform: translateY(-3px);
-        }
-        
-        .copyright {
-            margin-top: 20px;
-            color: rgba(255, 255, 255, 0.7);
-        }
-        
-        /* Navegación responsiva */
-        @media (max-width: 768px) {
-            .about-content {
-                flex-direction: column;
-            }
-            
-            .timeline::after {
-                left: 31px;
-            }
-            
-            .timeline-item {
-                width: 100%;
-                padding-left: 70px;
-                padding-right: 25px;
-            }
-            
-            .timeline-item:nth-child(even) {
-                left: 0;
-            }
-            
-            .timeline-content::before {
-                left: -10px !important;
-                right: auto !important;
-            }
-            
-            .nav-links {
-                position: fixed;
-                height: 100vh;
-                width: 100%;
-                flex-direction: column;
-                clip-path: circle(0px at top right);
-                -webkit-clip-path: circle(0px at top right);
-                background: var(--primary);
-                top: 70px;
-                left: 0;
-                transition: all 0.5s ease-out;
-                padding-top: 50px;
-                display: flex;
-                pointer-events: none;
-            }
-            
-            .nav-links.open {
-                clip-path: circle(1000px at top right);
-                -webkit-clip-path: circle(1000px at top right);
-                pointer-events: all;
-            }
-            
-            .nav-links li {
-                margin: 20px 0;
-                margin-left: 0;
-                text-align: center;
-            }
-            
-            .hamburger {
-                display: block;
-            }
-            
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero p {
-                font-size: 1.2rem;
-            }
-            
-            .countdown-item {
-                min-width: 80px;
-                padding: 15px;
-            }
-            
-            .countdown-number {
-                font-size: 2rem;
-            }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joan Espasa · Data Engineer</title>
+  <meta name="description" content="Joan Espasa, Data Engineer en CaixaBank Tech. GCP, dbt, Airflow, Python y SQL. Máster en Inteligencia Artificial. Corredor de fondo camino del Ironman.">
+  <meta property="og:title" content="Joan Espasa · Data Engineer">
+  <meta property="og:description" content="Data Engineer en CaixaBank Tech. GCP, dbt, Airflow. Camino del Ironman.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ff5a1f'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'>JE</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --text: #16181d;
+      --muted: #5d6270;
+      --line: #e4e2dc;
+      --accent: #ff5a1f;
+      --accent-soft: #ffe9df;
+      --radius: 16px;
+      --maxw: 1080px;
+      --display: "Space Grotesk", system-ui, sans-serif;
+      --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --surface: #171a21;
+        --text: #eceef2;
+        --muted: #9aa0ad;
+        --line: #262a33;
+        --accent-soft: #2a1b14;
+      }
+    }
 
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: var(--body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(var(--maxw), 100% - 48px); margin-inline: auto; }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.15; letter-spacing: -0.02em; }
 
-        /* Animaciones */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .fade-in {
-            animation: fadeIn 1s ease forwards;
-        }
-        
-        .delay-1 { animation-delay: 0.2s; }
-        .delay-2 { animation-delay: 0.4s; }
-        .delay-3 { animation-delay: 0.6s; }
-        
-        /* Mejoras de accesibilidad */
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
-        
-        /* Efectos de carga perezosa */
-        .lazy-load {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        
-        .lazy-load.loaded {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    /* ---------- Header ---------- */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s;
+    }
+    header.scrolled { border-bottom-color: var(--line); }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-family: var(--display); font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: .93rem; font-weight: 500; transition: color .15s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .menu-btn { display: none; background: none; border: 0; color: var(--text); cursor: pointer; padding: 8px; }
 
-        /* Notificación de formulario */
-        .form-notification {
-            display: none;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 4px;
-            text-align: center;
-        }
-        
-        .form-success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        
-        .form-error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-    </style>
+    /* ---------- Hero ---------- */
+    .hero { padding: 96px 0 72px; }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .85rem; font-weight: 500; color: var(--muted);
+      padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px #22c55e22; }
+    .hero h1 { font-size: clamp(2.4rem, 5.2vw, 3.9rem); margin: 22px 0 18px; text-wrap: balance; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 34em; }
+    .cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: .95rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit;
+      transition: transform .15s, background .15s, border-color .15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #e94a12; }
+    .btn-ghost { border-color: var(--line); background: var(--surface); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--muted); }
+
+    .portrait {
+      position: relative; aspect-ratio: 4/5; border-radius: 24px; overflow: hidden;
+      background: linear-gradient(145deg, var(--accent), #ff9a3d);
+      display: grid; place-items: center;
+    }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    .portrait .initials { font-family: var(--display); font-weight: 700; font-size: 6rem; color: #fff; opacity: .95; }
+    .portrait .badge {
+      position: absolute; left: 16px; bottom: 16px; right: 16px;
+      background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(8px);
+      border-radius: 12px; padding: 12px 14px; font-size: .85rem; display: flex; gap: 10px; align-items: center;
+    }
+    .portrait .badge strong { display: block; font-size: .95rem; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 64px; }
+    .stat { background: var(--surface); padding: 22px 24px; }
+    .stat b { font-family: var(--display); font-size: 1.9rem; display: block; }
+    .stat span { color: var(--muted); font-size: .88rem; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 88px 0; }
+    .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 40px; }
+    .sec-head .num { font-family: var(--display); color: var(--accent); font-weight: 700; font-size: .95rem; }
+    .sec-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
+    .muted { color: var(--muted); }
+
+    .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; }
+    .about p + p { margin-top: 16px; }
+    .about-text p { font-size: 1.05rem; }
+    .skills h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-family: var(--body); font-weight: 600; margin: 0 0 12px; }
+    .skills h3:not(:first-child) { margin-top: 26px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { font-size: .85rem; padding: 5px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+    .pill.hot { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+
+    /* Experience */
+    .jobs { border-top: 1px solid var(--line); }
+    .job { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+    .job-meta .company { font-weight: 600; }
+    .job-meta .when { color: var(--muted); font-size: .9rem; }
+    .job-meta .where { color: var(--muted); font-size: .85rem; }
+    .job h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    .job ul { padding-left: 18px; color: var(--muted); margin-bottom: 14px; }
+    .job li { margin: 4px 0; }
+    .job li::marker { color: var(--accent); }
+
+    /* Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+    .card .tag { align-self: flex-start; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 6px; }
+    .card h3 { font-size: 1.2rem; }
+    .card .row { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .9rem; flex-wrap: wrap; }
+    .card .grade { font-family: var(--display); font-weight: 700; color: var(--text); }
+    .card .pills { margin-top: auto; padding-top: 8px; }
+
+    /* Sport */
+    .sport { background: #0f1115; color: #eceef2; }
+    .sport .muted { color: #9aa0ad; }
+    .sport .sec-head h2 { color: #fff; }
+    .road { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 8px; }
+    .road::before { content: ""; position: absolute; top: 27px; left: 28px; right: 28px; height: 2px; background: repeating-linear-gradient(90deg, #3a3f4b 0 8px, transparent 8px 16px); }
+    .stop { position: relative; }
+    .stop .marker { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #171a21; border: 2px solid #3a3f4b; position: relative; z-index: 1; }
+    .stop.done .marker { background: var(--accent); border-color: var(--accent); }
+    .stop h3 { margin-top: 18px; font-size: 1.35rem; color: #fff; }
+    .stop .dist { font-size: .85rem; color: #9aa0ad; margin-top: 2px; }
+    .stop .status { display: inline-block; margin-top: 12px; font-size: .8rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid #3a3f4b; color: #c8ccd4; }
+    .stop.done .status { border-color: transparent; background: #ff5a1f22; color: #ff8a5c; }
+    .countdown { margin-top: 56px; border: 1px solid #262a33; border-radius: var(--radius); padding: 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .countdown[hidden] { display: none; }
+    .cd { display: flex; gap: 28px; }
+    .cd div { text-align: center; }
+    .cd b { font-family: var(--display); font-size: 2.2rem; display: block; font-variant-numeric: tabular-nums; color: #fff; }
+    .cd span { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: #9aa0ad; }
+
+    /* Contact */
+    .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; }
+    .contact h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 16px; }
+    .links { margin-top: 28px; display: grid; gap: 10px; }
+    .links a { display: flex; align-items: center; gap: 12px; text-decoration: none; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 500; transition: border-color .15s; }
+    .links a:hover { border-color: var(--accent); }
+    .links svg { flex: none; }
+    form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: grid; gap: 16px; }
+    label { font-size: .85rem; font-weight: 600; display: block; margin-bottom: 6px; }
+    input, textarea {
+      width: 100%; font: inherit; color: var(--text); background: var(--bg);
+      border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    textarea { min-height: 130px; resize: vertical; }
+    .form-note { font-size: .82rem; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .88rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+      .hero { padding-top: 48px; }
+      .hero-grid, .about, .contact { grid-template-columns: 1fr; gap: 40px; }
+      .portrait { max-width: 320px; aspect-ratio: 1; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .job { grid-template-columns: 1fr; gap: 8px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .road { grid-template-columns: 1fr; gap: 32px; }
+      .road::before { top: 28px; bottom: 28px; left: 27px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, #3a3f4b 0 8px, transparent 8px 16px); }
+      .stop { display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; }
+      .stop .marker { grid-row: span 3; }
+      .stop h3 { margin-top: 4px; }
+      .stop .status { justify-self: start; }
+      .menu-btn { display: block; }
+      .nav-links {
+        position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
+        background: var(--bg); border-bottom: 1px solid var(--line);
+        max-height: 0; overflow: hidden; transition: max-height .25s ease;
+      }
+      .nav-links.open { max-height: 400px; }
+      .nav-links a { display: block; padding: 14px 24px; font-size: 1rem; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <nav>
-                <div class="logo">Joan Espasa</div>
-                <ul class="nav-links">
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#sobre-mi">Sobre mí</a></li>
-                    <li><a href="#experiencia">Experiencia</a></li>
-                    <li><a href="#educacion">Educación</a></li>
-                    <li><a href="#proyectos">Proyectos Académicos</a></li>
-                    <li><a href="#deportes">Logros Deportivos</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
-                </ul>
-                <button class="hamburger" aria-label="Abrir menú">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </nav>
-        </div>
-    </header>
+  <header id="top">
+    <nav class="wrap">
+      <a class="brand" href="#inicio">Joan Espasa<span>.</span></a>
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="menu">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#deporte">Deporte</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <section id="inicio" class="hero">
-        <div class="container hero-content">
-            <img src="https://media.licdn.com/dms/image/v2/D4D03AQHpf4PECXJoEA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1666700478823?e=1758758400&v=beta&t=2DyOzDu3FfYplmt4UsbiGoh_qoxl5V6X0O7WfHxTxoU" alt="Joan Espasa" class="profile-image">
-            <h1>Joan Espasa</h1>
-            <p>Ingeniero de Datos & Deportista de Resistencia</p>
-            <div>
-                <a href="#contacto" class="btn">Contactar</a>
-                <a href="#sobre-mi" class="btn btn-outline">Saber más sobre mí</a>
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow"><span class="dot"></span>Data Engineer en CaixaBank Tech</span>
+            <h1>Convierto datos en <em>decisiones</em>. Y kilómetros en metas.</h1>
+            <p class="lead">Soy Joan, ingeniero de datos con base en estadística e inteligencia artificial. Construyo pipelines en GCP con dbt y Airflow. Fuera del trabajo, entreno para mi primer Ironman.</p>
+            <div class="cta">
+              <a href="#contacto" class="btn btn-primary">Hablemos
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/joan-espasa/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://github.com/Espaseta35" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
             </div>
+          </div>
+          <!-- Pon tu foto en img/joan.jpg (vertical, ~800px). Si no existe, se muestran tus iniciales. -->
+          <div class="portrait">
+            <span class="initials">JE</span>
+            <img src="img/joan.jpg" alt="Joan Espasa" onerror="this.remove()">
+            <div class="badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <div><strong>Próximo reto: Ironman 70.3</strong><span class="muted">Temporada 2027</span></div>
+            </div>
+          </div>
         </div>
+
+        <div class="stats reveal">
+          <div class="stat"><b data-years-since="2021-10-01">4+</b><span>años trabajando con datos</span></div>
+          <div class="stat"><b>9,4</b><span>nota del Máster en IA</span></div>
+          <div class="stat"><b>42,2</b><span>km · Maratón de Elche 2025</span></div>
+          <div class="stat"><b>226</b><span>km · el objetivo Ironman 2028</span></div>
+        </div>
+      </div>
     </section>
 
+    <!-- ================= SOBRE MÍ ================= -->
     <section id="sobre-mi">
-        <div class="container">
-            <h2 class="section-title">Sobre Mí</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>Soy un Ingeniero de Datos apasionado por transformar datos en insights valiosos. Actualmente trabajo en CaixaBank Tech, donde lidero proyectos de migración a la nube utilizando tecnologías modernas como GCP, dbt y Airflow.</p>
-                    <p>Mi enfoque profesional combina la precisión técnica con la visión estratégica, siempre buscando optimizar procesos y maximizar el valor de los datos para la toma de decisiones.</p>
-                    <p>Fuera del ámbito laboral, soy un deportista de resistencia comprometido. Creo firmemente que la disciplina, perseverancia y mentalidad necesarias para completar maratones y Ironman son directamente aplicables al mundo de la ingeniería y me ayudan a enfrentar desafíos complejos con determinación.</p>
-                    <p>Actualmente, me estoy preparando para el maratón de noviembre y tengo como objetivo completar un Ironman dentro de dos años.</p>
-                    <a href="#contacto" class="btn">Contactar</a>
-                </div>
-                <div class="about-image">
-                    <img src="https://media.licdn.com/dms/image/v2/D4D03AQHpf4PECXJoEA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1666700478823?e=1758758400&v=beta&t=2DyOzDu3FfYplmt4UsbiGoh_qoxl5V6X0O7WfHxTxoU" alt="Joan Espasa" loading="lazy">
-                </div>
-            </div>
+      <div class="wrap about">
+        <div class="about-text reveal">
+          <div class="sec-head"><span class="num">01</span><h2>Sobre mí</h2></div>
+          <p>Estudié Estadística Empresarial en la Universidad Miguel Hernández de Elche y después un Máster en Inteligencia Artificial en UNIR. Empecé como analista en NTT DATA, pasé por la automatización (RPA) en Leadtech y llegué a CaixaBank Tech como Data Scientist antes de centrarme en ingeniería de datos.</p>
+          <p>Hoy gestiono bases de datos en Oracle y GCP, desarrollo componentes para generar DAGs de Airflow y escribo modelos dbt para procesos ETL/ELT. Me gusta que los datos lleguen limpios, a tiempo y con sentido para quien tiene que decidir con ellos.</p>
+          <p>El deporte de resistencia me ha enseñado lo mismo que la ingeniería: planificar, ser constante y mejorar un poco en cada iteración.</p>
         </div>
+        <div class="skills reveal">
+          <h3>Stack principal</h3>
+          <div class="pills">
+            <span class="pill hot">GCP</span><span class="pill hot">dbt</span><span class="pill hot">Airflow</span>
+            <span class="pill hot">SQL</span><span class="pill hot">Python</span><span class="pill">BigQuery</span><span class="pill">Oracle</span>
+          </div>
+          <h3>Ciencia de datos e IA</h3>
+          <div class="pills">
+            <span class="pill">Machine Learning</span><span class="pill">Deep Learning</span><span class="pill">TensorFlow</span>
+            <span class="pill">Apache Spark</span><span class="pill">Series temporales</span><span class="pill">Statsmodels</span>
+          </div>
+          <h3>Visualización y automatización</h3>
+          <div class="pills">
+            <span class="pill">Power BI</span><span class="pill">Tableau</span><span class="pill">Matplotlib / Seaborn</span><span class="pill">RPA</span><span class="pill">APIs</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="experiencia" style="background-color: #f9f9f9;">
-        <div class="container">
-            <h2 class="section-title">Experiencia Laboral</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <span class="company">CaixaBank Tech</span>
-                        <span class="job-date">may. 2024 - actualidad · 1 año 4 meses · Madrid, España · Híbrido</span>
-                        <h3>Data Engineer</h3>
-                        <ul>
-                            <li>Gestión de bases de datos en Oracle y GCP, optimizando rendimiento y disponibilidad.</li>
-                            <li>Extracción y análisis de información mediante Información Schema.</li>
-                            <li>Desarrollo de componentes ALM para la creación de Airflow DAGs.</li>
-                            <li>Implementación y optimización de SQL en DBT para procesos ETL/ELT.</li>
-                            <li>Mantenimiento y supervisión de pipelines de datos.</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span class="tech-pill">Python</span>
-                            <span class="tech-pill">Oracle</span>
-                            <span class="tech-pill">GCP</span>
-                            <span class="tech-pill">Airflow</span>
-                            <span class="tech-pill">DBT</span>
-                            <span class="tech-pill">SQL</span>
-                            <span class="tech-pill">ETL/ELT</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <span class="company">CaixaBank Tech</span>
-                        <span class="job-date">sept. 2023 - may. 2024 · 9 meses · Madrid, España · Híbrido</span>
-                        <h3>Data Scientist IA</h3>
-                        <ul>
-                            <li>Análisis y modelado de datos para extraer insights y apoyar la toma de decisiones.</li>
-                            <li>Desarrollo e implementación de modelos de machine learning para predicción y clasificación.</li>
-                            <li>Limpieza, transformación y procesamiento de datos mediante Python, SQL y herramientas de big data.</li>
-                            <li>Visualización de datos con Power BI, Tableau o Matplotlib/Seaborn.</li>
-                            <li>Creación y optimización de pipelines de datos para modelos de IA/ML.</li>
-                            <li>Validación y evaluación de modelos mediante métricas de rendimiento.</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span class="tech-pill">Machine Learning</span>
-                            <span class="tech-pill">Python</span>
-                            <span class="tech-pill">SQL</span>
-                            <span class="tech-pill">Power BI</span>
-                            <span class="tech-pill">Tableau</span>
-                            <span class="tech-pill">Big Data</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <span class="company">Leadtech Group</span>
-                        <span class="job-date">nov. 2022 - ago. 2023 · 10 meses</span>
-                        <h3>Automation Specialist (RPA)</h3>
-                        <ul>
-                            <li>Creación, diseño, desarrollo e implementación de sistemas automatizados.</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span class="tech-pill">RPA</span>
-                            <span class="tech-pill">Automatización</span>
-                            <span class="tech-pill">Sistemas</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <span class="company">NTT DATA Europe & LATAM</span>
-                        <span class="job-date">abr. 2022 - nov. 2022 · 8 meses · Alicante, España</span>
-                        <h3>Business Analyst</h3>
-                        <ul>
-                            <li>Creación de informes visuales.</li>
-                            <li>Automatización y optimización de archivos para el Back Office.</li>
-                            <li>Gestión de Bases de Datos.</li>
-                            <li>Realización de tareas de Backlog.</li>
-                            <li>Extracción de datos de una API.</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span class="tech-pill">Análisis de Negocio</span>
-                            <span class="tech-pill">Bases de Datos</span>
-                            <span class="tech-pill">API</span>
-                            <span class="tech-pill">Automatización</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <span class="company">NTT DATA Europe & LATAM</span>
-                        <span class="job-date">oct. 2021 - abr. 2022 · 7 meses · Alicante, España</span>
-                        <h3>Analista de datos (Prácticas)</h3>
-                        <ul>
-                            <li>Análisis de datos empresariales para la toma de decisiones.</li>
-                            <li>Desarrollo de informes y dashboards para visualización de datos.</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span class="tech-pill">Análisis de Datos</span>
-                            <span class="tech-pill">Visualización</span>
-                            <span class="tech-pill">Business Intelligence</span>
-                        </div>
-                    </div>
-                </div>
+    <!-- ================= EXPERIENCIA ================= -->
+    <section id="experiencia">
+      <div class="wrap">
+        <div class="sec-head"><span class="num">02</span><h2>Experiencia</h2></div>
+        <div class="jobs">
+          <article class="job reveal">
+            <div class="job-meta">
+              <div class="company">CaixaBank Tech</div>
+              <div class="when"><span data-from="2024-05">may. 2024</span> – actualidad</div>
+              <div class="where">Madrid · Híbrido</div>
             </div>
+            <div>
+              <h3>Data Engineer</h3>
+              <ul>
+                <li>Gestión de bases de datos en Oracle y GCP, optimizando rendimiento y disponibilidad.</li>
+                <li>Desarrollo de componentes ALM para la generación de DAGs de Airflow.</li>
+                <li>Implementación y optimización de modelos SQL en dbt para procesos ETL/ELT.</li>
+                <li>Extracción y análisis de metadatos mediante Information Schema.</li>
+                <li>Mantenimiento y supervisión de pipelines de datos.</li>
+              </ul>
+              <div class="pills"><span class="pill">Python</span><span class="pill">Oracle</span><span class="pill">GCP</span><span class="pill">Airflow</span><span class="pill">dbt</span><span class="pill">SQL</span></div>
+            </div>
+          </article>
+
+          <article class="job reveal">
+            <div class="job-meta">
+              <div class="company">CaixaBank Tech</div>
+              <div class="when">sept. 2023 – may. 2024 · 9 meses</div>
+              <div class="where">Madrid · Híbrido</div>
+            </div>
+            <div>
+              <h3>Data Scientist IA</h3>
+              <ul>
+                <li>Desarrollo e implementación de modelos de machine learning de predicción y clasificación.</li>
+                <li>Limpieza, transformación y procesamiento de datos con Python, SQL y herramientas big data.</li>
+                <li>Creación y optimización de pipelines de datos para modelos de IA/ML.</li>
+                <li>Validación de modelos con métricas de rendimiento y visualización de resultados.</li>
+              </ul>
+              <div class="pills"><span class="pill">Machine Learning</span><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">Power BI</span><span class="pill">Tableau</span></div>
+            </div>
+          </article>
+
+          <article class="job reveal">
+            <div class="job-meta">
+              <div class="company">Leadtech Group</div>
+              <div class="when">nov. 2022 – ago. 2023 · 10 meses</div>
+            </div>
+            <div>
+              <h3>Automation Specialist (RPA)</h3>
+              <ul>
+                <li>Diseño, desarrollo e implementación de sistemas automatizados.</li>
+              </ul>
+              <div class="pills"><span class="pill">RPA</span><span class="pill">Automatización</span></div>
+            </div>
+          </article>
+
+          <article class="job reveal">
+            <div class="job-meta">
+              <div class="company">NTT DATA Europe &amp; LATAM</div>
+              <div class="when">oct. 2021 – nov. 2022 · 1 año 2 meses</div>
+              <div class="where">Alicante</div>
+            </div>
+            <div>
+              <h3>Business Analyst <span class="muted" style="font-weight:500;font-size:1rem">· antes Analista de datos (prácticas)</span></h3>
+              <ul>
+                <li>Informes visuales y dashboards para la toma de decisiones.</li>
+                <li>Automatización y optimización de ficheros para el Back Office.</li>
+                <li>Gestión de bases de datos y extracción de datos desde APIs.</li>
+              </ul>
+              <div class="pills"><span class="pill">Análisis de negocio</span><span class="pill">BI</span><span class="pill">Bases de datos</span><span class="pill">APIs</span></div>
+            </div>
+          </article>
         </div>
+      </div>
     </section>
 
-    <section id="educacion">
-        <div class="container">
-            <h2 class="section-title">Formación Académica</h2>
-            <div class="education-container">
-                <div class="education-card">
-                    <h3>Máster en Inteligencia Artificial</h3>
-                    <span class="education-date">sept. 2022 - jun. 2024</span>
-                    <p><strong>UNIR - Universidad Internacional de La Rioja</strong></p>
-                    <p>Especialización en técnicas avanzadas de inteligencia artificial, machine learning и deep learning.</p>
-                    <span class="education-grade">Nota: 9.4</span>
-                    <div class="tech-stack">
-                        <span class="tech-pill">TensorFlow</span>
-                        <span class="tech-pill">Apache Spark</span>
-                        <span class="tech-pill">Machine Learning</span>
-                        <span class="tech-pill">Deep Learning</span>
-                    </div>
-                </div>
-                
-                <div class="education-card">
-                    <h3>Grado en Estadística Empresarial</h3>
-                    <span class="education-date">sept. 2018 - jul. 2022</span>
-                    <p><strong>Universidad Miguel Hernández de Elche</strong></p>
-                    <p>Formación en técnicas estadísticas aplicadas al ámbito empresarial y económico.</p>
-                    <span class="education-grade">Nota: 7.43</span>
-                    <p><em>Subdelegado los años 2019/20, 2020/21, 2021/22</em></p>
-                </div>
-            </div>
+    <!-- ================= FORMACIÓN + PROYECTOS ================= -->
+    <section id="formacion">
+      <div class="wrap">
+        <div class="sec-head"><span class="num">03</span><h2>Formación y proyectos</h2></div>
+        <div class="grid-2">
+          <article class="card reveal">
+            <span class="tag">Máster</span>
+            <h3>Máster en Inteligencia Artificial</h3>
+            <div class="row"><span>UNIR · 2022 – 2024</span><span class="grade">9,4</span></div>
+            <p class="muted">Técnicas avanzadas de inteligencia artificial, machine learning y deep learning.</p>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Grado</span>
+            <h3>Grado en Estadística Empresarial</h3>
+            <div class="row"><span>Universidad Miguel Hernández · 2018 – 2022</span><span class="grade">7,43</span></div>
+            <p class="muted">Estadística aplicada a la empresa y la economía. Subdelegado de curso en 2019/20, 2020/21 y 2021/22.</p>
+          </article>
+          <article class="card reveal">
+            <span class="tag">TFM</span>
+            <h3>Técnicas de IA para la predicción del S&amp;P 500</h3>
+            <p class="muted">Implementé y comparé modelos estadísticos clásicos frente a modelos de machine learning y deep learning para predecir los movimientos del índice.</p>
+            <div class="pills"><span class="pill">Deep Learning</span><span class="pill">TensorFlow</span><span class="pill">Mercados financieros</span></div>
+          </article>
+          <article class="card reveal">
+            <span class="tag">TFG</span>
+            <h3>Series temporales para predecir la bolsa española</h3>
+            <p class="muted">Análisis y predicción del mercado bursátil español con modelos de series temporales para identificar patrones y tendencias.</p>
+            <div class="pills"><span class="pill">Series temporales</span><span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">Statsmodels</span></div>
+          </article>
         </div>
+      </div>
     </section>
 
-    <section id="proyectos">
-        <div class="container">
-            <h2 class="section-title">Proyectos Académicos</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Predicción bolsa española" class="project-image">
-                    <div class="project-info">
-                        <span class="project-type">TFG</span>
-                        <h3>APLICACIÓN DE SERIES TEMPORALES PARA EL ANÁLISIS Y PREDICCIÓN DE LA BOLSA ESPAÑOLA</h3>
-                        <p>Trabajo de Fin de Grado donde apliqué técnicas avanzadas de series temporales para analizar y predecir el comportamiento del mercado bursátil español. Desarrollé modelos predictivos utilizando metodologías estadísticas para identificar patrones y tendencias en los datos financieros.</p>
-                        <div class="tech-stack">
-                            <span class="tech-pill">Series Temporales</span>
-                            <span class="tech-pill">Análisis Predictivo</span>
-                            <span class="tech-pill">Python</span>
-                            <span class="tech-pill">Pandas</span>
-                            <span class="tech-pill">Statsmodels</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <img src="https://images.unsplash.com/photo-1640826514546-7d2eab70a4e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Predicción S&P500 con IA" class="project-image">
-                    <div class="project-info">
-                        <span class="project-type">TFM</span>
-                        <h3>UTILIZACIÓN DE TÉCNICAS DE LA IA PARA LA PREDICCIÓN DEL S&P500</h3>
-                        <p>Trabajo de Fin de Máster donde implementé y evalué diversas técnicas de Inteligencia Artificial para predecir los movimientos del índice S&P500. Comparé el rendimiento de modelos tradicionales con approaches modernos de machine learning y deep learning, demostrando la superioridad de estos últimos en la predicción de mercados financieros complejos.</p>
-                        <div class="tech-stack">
-                            <span class="tech-pill">Inteligencia Artificial</span>
-                            <span class="tech-pill">Machine Learning</span>
-                            <span class="tech-pill">Deep Learning</span>
-                            <span class="tech-pill">TensorFlow</span>
-                            <span class="tech-pill">Análisis Financiero</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- ================= DEPORTE ================= -->
+    <section id="deporte" class="sport">
+      <div class="wrap">
+        <div class="sec-head"><span class="num">04</span><h2>Camino al Ironman</h2></div>
+        <p class="muted" style="max-width:40em;margin:-20px 0 48px">Running, bici y natación. Un objetivo grande, dividido en etapas, igual que un buen proyecto de datos.</p>
+
+        <div class="road">
+          <div class="stop done reveal">
+            <div class="marker"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+            <h3>Maratón</h3>
+            <div class="dist">42,2 km · Elche</div>
+            <span class="status">2025 · Completado</span>
+          </div>
+          <div class="stop reveal">
+            <div class="marker"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8ccd4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Ironman 70.3</h3>
+            <div class="dist">1,9 km nado · 90 km bici · 21,1 km carrera</div>
+            <span class="status">2027 · En preparación</span>
+          </div>
+          <div class="stop reveal">
+            <div class="marker"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8ccd4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg></div>
+            <h3>Ironman</h3>
+            <div class="dist">3,8 km nado · 180 km bici · 42,2 km carrera</div>
+            <span class="status">2028 · El gran objetivo</span>
+          </div>
         </div>
+
+        <div class="countdown" id="countdown" hidden>
+          <div>
+            <div class="muted" style="font-size:.85rem">Cuenta atrás</div>
+            <h3 id="cd-name" style="font-size:1.4rem;color:#fff"></h3>
+          </div>
+          <div class="cd">
+            <div><b id="cd-d">00</b><span>días</span></div>
+            <div><b id="cd-h">00</b><span>horas</span></div>
+            <div><b id="cd-m">00</b><span>min</span></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="deportes" class="sports-achievements">
-        <div class="container">
-            <h2 class="section-title">Logros Deportivos</h2>
-            <div class="achievement-cards">
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-running"></i>
-                    </div>
-                    <h3>Maratón</h3>
-                    <p>Elche 2025</p>
-                </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-medal"></i>
-                    </div>
-                    <h3>Ironman70.3</h3>
-                    <p>Preparación para 2027</p>
-                </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-trophy"></i>
-                    </div>
-                    <h3>Ironman</h3>
-                    <p>Preparación para 2028</p>
-                </div>
-            </div>
-            
-            <div class="countdown">
-                <h2>Cuenta atrás para el Maratón</h2>
-                <div class="countdown-container">
-                    <div class="countdown-item">
-                        <div class="countdown-number" id="days">00</div>
-                        <div>Días</div>
-                    </div>
-                    <div class="countdown-item">
-                        <div class="countdown-number" id="hours">00</div>
-                        <div>Horas</div>
-                    </div>
-                    <div class="countdown-item">
-                        <div class="countdown-number" id="minutes">00</div>
-                        <div>Minutos</div>
-                    </div>
-                    <div class="countdown-item">
-                        <div class="countdown-number" id="seconds">00</div>
-                        <div>Segundos</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
+    <!-- ================= CONTACTO ================= -->
     <section id="contacto">
-        <div class="container">
-            <h2 class="section-title">Contacto</h2>
-            <div id="form-notification" class="form-notification"></div>
-            <div class="contact-form">
-                <form id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Nombre</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="subject">Asunto</label>
-                        <input type="text" id="subject" name="subject" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Mensaje</label>
-                        <textarea id="message" name="message" required></textarea>
-                    </div>
-                    <button type="submit" class="btn">Enviar Mensaje</button>
-                </form>
-            </div>
+      <div class="wrap contact">
+        <div class="reveal">
+          <div class="sec-head" style="margin-bottom:16px"><span class="num">05</span></div>
+          <h2>¿Hablamos?</h2>
+          <p class="muted">Proyectos de datos, oportunidades o simplemente una tirada larga. Escríbeme y te respondo.</p>
+          <div class="links">
+            <a href="https://www.linkedin.com/in/joan-espasa/" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              linkedin.com/in/joan-espasa
+            </a>
+            <a href="https://github.com/Espaseta35" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 016 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 011.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.7.82.58A12 12 0 0012 .3"/></svg>
+              github.com/Espaseta35
+            </a>
+          </div>
         </div>
+
+        <form id="contactForm" class="reveal">
+          <div><label for="name">Nombre</label><input id="name" name="name" required autocomplete="name"></div>
+          <div><label for="subject">Asunto</label><input id="subject" name="subject" required></div>
+          <div><label for="message">Mensaje</label><textarea id="message" name="message" required></textarea></div>
+          <button type="submit" class="btn btn-primary" style="justify-self:start">Enviar mensaje
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form-note">Se abrirá tu aplicación de correo con el mensaje listo para enviar.</p>
+        </form>
+      </div>
     </section>
+  </main>
 
-    <footer>
-        <div class="container">
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/joan-espasa/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/Espaseta35" aria-label="GitHub"><i class="fab fa-github"></i></a>
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Joan Espasa</span>
+      <a href="#inicio" style="text-decoration:none">Volver arriba ↑</a>
+    </div>
+  </footer>
 
-            </div>
-            <p>&copy; 2023 Joan Espasa. Todos los derechos reservados.</p>
-            <p class="copyright">Desarrollado con pasión y determinación</p>
-        </div>
-    </footer>
+  <script>
+    // ---------- Configuración ----------
+    const CONTACT_EMAIL = 'espasa35@gmail.com';
+    // Próxima carrera para la cuenta atrás. Pon la fecha cuando tengas la inscripción,
+    // p. ej. { name: 'Ironman 70.3 Valencia', date: '2027-04-18T08:00:00' }. Con date: null no se muestra.
+    const NEXT_RACE = { name: 'Ironman 70.3', date: null };
 
-    <script>
-        // Cuenta atrás para el maratón
-        const marathonDate = new Date('November 30, 2025 00:00:00').getTime();
-        
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = marathonDate - now;
-            
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-            
-            document.getElementById("days").innerText = days.toString().padStart(2, '0');
-            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
-            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
-            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
-            
-            if (distance < 0) {
-                clearInterval(countdownTimer);
-                document.getElementById("days").innerText = "00";
-                document.getElementById("hours").innerText = "00";
-                document.getElementById("minutes").innerText = "00";
-                document.getElementById("seconds").innerText = "00";
-            }
-        }
-        
-        const countdownTimer = setInterval(updateCountdown, 1000);
-        updateCountdown();
-        
-        // Smooth scrolling para enlaces internos
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    // Cerrar menú móvil si está abierto
-                    document.querySelector('.nav-links').classList.remove('open');
-                }
-            });
-        });
+    // Año del footer
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Formulario de contacto
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(this);
-            const notification = document.getElementById('form-notification');
-            
-            // Simular envío del formulario (en un caso real, usarías fetch o formspree)
-            setTimeout(() => {
-                notification.textContent = '¡Gracias por tu mensaje! Te responderé pronto a espasa35@gmail.com.';
-                notification.className = 'form-notification form-success';
-                notification.style.display = 'block';
-                
-                // Desplazar hacia la notificación
-                notification.scrollIntoView({ behavior: 'smooth' });
-                
-                // Limpiar formulario
-                this.reset();
-                
-                // Ocultar notificación después de 5 segundos
-                setTimeout(() => {
-                    notification.style.display = 'none';
-                }, 5000);
-            }, 1000);
-        });
+    // Duración del puesto actual y años de experiencia, calculados solos
+    const monthsBetween = (from, to = new Date()) =>
+      (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth()) + 1;
+    const fmtDuration = (m) => {
+      const y = Math.floor(m / 12), r = m % 12;
+      return [y && `${y} año${y > 1 ? 's' : ''}`, r && `${r} mes${r > 1 ? 'es' : ''}`].filter(Boolean).join(' ');
+    };
+    document.querySelectorAll('[data-from]').forEach(el => {
+      const m = monthsBetween(new Date(el.dataset.from + '-01'));
+      el.parentElement.insertAdjacentText('beforeend', ' · ' + fmtDuration(m));
+    });
+    document.querySelectorAll('[data-years-since]').forEach(el => {
+      const years = Math.floor(monthsBetween(new Date(el.dataset.yearsSince)) / 12);
+      el.textContent = years + '+';
+    });
 
-        // Menú hamburguesa para móviles
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-        
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
-            const icon = hamburger.querySelector('i');
-            
-            if (navLinks.classList.contains('open')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
+    // Cuenta atrás (solo si hay fecha futura)
+    if (NEXT_RACE.date) {
+      const target = new Date(NEXT_RACE.date).getTime();
+      const box = document.getElementById('countdown');
+      document.getElementById('cd-name').textContent = NEXT_RACE.name;
+      const pad = n => String(n).padStart(2, '0');
+      const tick = () => {
+        const d = target - Date.now();
+        if (d <= 0) { box.hidden = true; return false; }
+        box.hidden = false;
+        document.getElementById('cd-d').textContent = pad(Math.floor(d / 864e5));
+        document.getElementById('cd-h').textContent = pad(Math.floor(d / 36e5) % 24);
+        document.getElementById('cd-m').textContent = pad(Math.floor(d / 6e4) % 60);
+        return true;
+      };
+      if (tick()) setInterval(tick, 30000);
+    }
 
-        // Cerrar menú al hacer clic fuera de él
-        document.addEventListener('click', (e) => {
-            if (!navLinks.contains(e.target) && !hamburger.contains(e.target) && navLinks.classList.contains('open')) {
-                navLinks.classList.remove('open');
-                const icon = hamburger.querySelector('i');
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
+    // Formulario: abre el cliente de correo con el mensaje preparado
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      const body = `${f.message.value}\n\n— ${f.name.value}`;
+      location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(f.subject.value)}&body=${encodeURIComponent(body)}`;
+    });
 
-        // Animación de elementos al hacer scroll
-        function checkScroll() {
-            const elements = document.querySelectorAll('.lazy-load');
-            
-            elements.forEach(element => {
-                const position = element.getBoundingClientRect();
-                
-                // Si el elemento está en el viewport
-                if(position.top < window.innerHeight && position.bottom >= 0) {
-                    element.classList.add('loaded');
-                }
-            });
-        }
-        
-        // Ejecutar al cargar y al hacer scroll
-        window.addEventListener('load', checkScroll);
-        window.addEventListener('scroll', checkScroll);
-        
-        // Añadir la clase lazy-load a los elementos que quieres animar
-        document.querySelectorAll('.timeline-content, .education-card, .project-card, .achievement-card').forEach(el => {
-            el.classList.add('lazy-load');
-        });
-    </script>
+    // Menú móvil
+    const btn = document.querySelector('.menu-btn');
+    const menu = document.getElementById('menu');
+    const setMenu = open => { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+    btn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+    menu.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
+    document.addEventListener('click', e => { if (!menu.contains(e.target) && !btn.contains(e.target)) setMenu(false); });
+
+    // Borde del header al hacer scroll
+    const header = document.getElementById('top');
+    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+    // Aparición suave + enlace activo en el menú
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    const links = [...menu.querySelectorAll('a')];
+    const spy = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.hash === '#' + en.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+  </script>
 </body>
 </html>
