@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joan Espasa · Data Scientist</title>
-  <meta name="description" content="Joan Espasa, Data Scientist en Vocento. Machine learning, Python, SQL e ingeniería de datos en GCP. Máster en Inteligencia Artificial. Corredor de fondo camino del Ironman.">
+  <meta name="description" content="Joan Espasa, Data Scientist en Vocento. Machine learning, Python, SQL e ingeniería de datos en GCP. Máster en Inteligencia Artificial. Triatleta camino del IRONMAN Calella-Barcelona 2027 y fundador de Endurace Lab.">
   <meta property="og:title" content="Joan Espasa · Data Scientist">
   <meta property="og:description" content="Data Scientist en Vocento. Machine learning e ingeniería de datos. Camino del Ironman.">
   <meta property="og:type" content="website">
@@ -154,7 +154,7 @@
     .sport { background: #0f1115; color: #eceef2; }
     .sport .muted { color: #9aa0ad; }
     .sport .sec-head h2 { color: #fff; }
-    .road { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 8px; }
+    .road { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 8px; }
     .road::before { content: ""; position: absolute; top: 27px; left: 28px; right: 28px; height: 2px; background: repeating-linear-gradient(90deg, #3a3f4b 0 8px, transparent 8px 16px); }
     .stop { position: relative; }
     .stop .marker { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #171a21; border: 2px solid #3a3f4b; position: relative; z-index: 1; }
@@ -163,6 +163,20 @@
     .stop .dist { font-size: .85rem; color: #9aa0ad; margin-top: 2px; }
     .stop .status { display: inline-block; margin-top: 12px; font-size: .8rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid #3a3f4b; color: #c8ccd4; }
     .stop.done .status { border-color: transparent; background: #ff5a1f22; color: #ff8a5c; }
+    .results { margin-top: 8px; border-top: 1px solid #262a33; }
+    .result { display: grid; grid-template-columns: 110px 1fr auto; gap: 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #262a33; }
+    .result .date { color: #9aa0ad; font-size: .88rem; }
+    .result .race { font-weight: 600; color: #fff; }
+    .result .race small { display: block; font-weight: 400; color: #9aa0ad; font-size: .85rem; margin-top: 2px; }
+    .result .time { font-family: var(--display); font-weight: 700; font-size: 1.5rem; color: #fff; font-variant-numeric: tabular-nums; }
+    .result .time.pb { color: #ff8a5c; }
+    .sub { font-family: var(--display); font-size: 1.15rem; color: #fff; margin: 64px 0 24px; }
+    .sub:first-of-type { margin-top: 0; }
+    .lab { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 40px; }
+    .lab h3 { font-size: 1.9rem; margin-bottom: 12px; }
+    .lab ul { list-style: none; display: grid; gap: 12px; }
+    .lab li { display: flex; gap: 12px; align-items: flex-start; }
+    .lab li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: 9px; }
     .countdown { margin-top: 56px; border: 1px solid #262a33; border-radius: var(--radius); padding: 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
     .countdown[hidden] { display: none; }
     .cd { display: flex; gap: 28px; }
@@ -207,6 +221,9 @@
       .job { grid-template-columns: 1fr; gap: 8px; }
       .grid-2 { grid-template-columns: 1fr; }
       .road { grid-template-columns: 1fr; gap: 32px; }
+      .lab { grid-template-columns: 1fr; padding: 28px; }
+      .result { grid-template-columns: 1fr auto; gap: 4px 16px; }
+      .result .date { grid-column: 1 / -1; }
       .road::before { top: 28px; bottom: 28px; left: 27px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, #3a3f4b 0 8px, transparent 8px 16px); }
       .stop { display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; }
       .stop .marker { grid-row: span 3; }
@@ -235,6 +252,7 @@
         <li><a href="#experiencia">Experiencia</a></li>
         <li><a href="#formacion">Formación</a></li>
         <li><a href="#deporte">Deporte</a></li>
+        <li><a href="#endurace-lab">Endurace Lab</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
     </nav>
@@ -248,7 +266,7 @@
           <div>
             <span class="eyebrow"><span class="dot"></span>Data Scientist en Vocento</span>
             <h1>Convierto datos en <em>decisiones</em>. Y kilómetros en metas.</h1>
-            <p class="lead">Soy Joan, data scientist con base en estadística, inteligencia artificial e ingeniería de datos. Construyo modelos y los pipelines que los alimentan. Fuera del trabajo, entreno para mi primer Ironman.</p>
+            <p class="lead">Soy Joan, data scientist con base en estadística, inteligencia artificial e ingeniería de datos. Construyo modelos y los pipelines que los alimentan. Fuera del trabajo, preparo mi primer Ironman y entreno a otros deportistas con <a href="#endurace-lab">Endurace Lab</a>.</p>
             <div class="cta">
               <a href="#contacto" class="btn btn-primary">Hablemos
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -263,7 +281,7 @@
             <img src="img/joan.jpg" alt="Joan Espasa" onerror="this.remove()">
             <div class="badge">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              <div><strong>Próximo reto: Ironman 70.3</strong><span class="muted">Temporada 2027</span></div>
+              <div><strong>Próximo reto: IRONMAN Calella-Barcelona</strong><span class="muted">Octubre 2027 · objetivo sub-11 h</span></div>
             </div>
           </div>
         </div>
@@ -271,8 +289,8 @@
         <div class="stats reveal">
           <div class="stat"><b data-years-since="2021-10-01">4+</b><span>años trabajando con datos</span></div>
           <div class="stat"><b>9,4</b><span>nota del Máster en IA</span></div>
-          <div class="stat"><b>3:25</b><span>Maratón de Elche 2025</span></div>
-          <div class="stat"><b>226</b><span>km · el objetivo Ironman 2028</span></div>
+          <div class="stat"><b>3h12</b><span>mejor marca en maratón · Toledo 2026</span></div>
+          <div class="stat"><b>4h52</b><span>debut en Half Distance · Gandia 2026</span></div>
         </div>
       </div>
     </section>
@@ -284,13 +302,13 @@
           <div class="sec-head"><span class="num">01</span><h2>Sobre mí</h2></div>
           <p>Estudié Estadística Empresarial en la Universidad Miguel Hernández de Elche y después un Máster en Inteligencia Artificial en UNIR. Empecé como analista en NTT DATA, pasé por la automatización (RPA) en Leadtech y en CaixaBank Tech trabajé primero como Data Scientist y después como Data Engineer.</p>
           <p>Desde marzo de 2026 soy Data Scientist en Vocento, donde combino el modelado con todo lo que aprendí construyendo pipelines en GCP con dbt y Airflow. Me gusta que los datos lleguen limpios, a tiempo y con sentido para quien tiene que decidir con ellos.</p>
-          <p>El deporte de resistencia me ha enseñado lo mismo que la ingeniería: planificar, ser constante y mejorar un poco en cada iteración.</p>
+          <p>Vengo del running y me he pasado al triatlón. El deporte de resistencia me ha enseñado lo mismo que la ingeniería: planificar, medir, ser constante y mejorar un poco en cada iteración.</p>
         </div>
         <div class="skills reveal">
           <h3>Stack principal</h3>
           <div class="pills">
-            <span class="pill hot">GCP</span><span class="pill hot">dbt</span><span class="pill hot">Airflow</span>
-            <span class="pill hot">SQL</span><span class="pill hot">Python</span><span class="pill">BigQuery</span><span class="pill">Oracle</span>
+            <span class="pill hot">Python</span><span class="pill hot">SQL</span><span class="pill hot">GCP</span><span class="pill hot">BigQuery</span><span class="pill hot">Airflow</span>
+            <span class="pill">Dataform / SQLX</span><span class="pill">dbt</span><span class="pill">Java</span><span class="pill">Oracle</span>
           </div>
           <h3>Ciencia de datos e IA</h3>
           <div class="pills">
@@ -428,26 +446,41 @@
     <section id="deporte" class="sport">
       <div class="wrap">
         <div class="sec-head"><span class="num">04</span><h2>Camino al Ironman</h2></div>
-        <p class="muted" style="max-width:40em;margin:-20px 0 48px">Running, bici y natación. Un objetivo grande, dividido en etapas, igual que un buen proyecto de datos.</p>
+        <p class="muted" style="max-width:40em;margin:-20px 0 48px">Empecé corriendo y me he pasado al triatlón. Un objetivo grande, dividido en etapas, igual que un buen proyecto de datos.</p>
 
+        <h3 class="sub">Resultados</h3>
+        <div class="results">
+          <div class="result reveal"><span class="date">oct. 2026</span><span class="race">Maratón de Toledo<small>42,2 km · ~300 m de desnivel positivo</small></span><span class="time pb">3h12</span></div>
+          <div class="result reveal"><span class="date">oct. 2026</span><span class="race">ICAN Gandia · Half Distance<small>Debut en media distancia · media maratón final en 1h41:17</small></span><span class="time pb">4h52:16</span></div>
+          <div class="result reveal"><span class="date">nov. 2025</span><span class="race">Maratón de Elche-Alicante<small>42,2 km · primer gran objetivo de maratón</small></span><span class="time">3h25</span></div>
+          <div class="result reveal"><span class="date">Olímpico</span><span class="race">Triatlón olímpico de Honrubia<small>Primer triatlón olímpico</small></span><span class="time">2h20:59</span></div>
+        </div>
+
+        <h3 class="sub">Lo que viene</h3>
         <div class="road">
           <div class="stop done reveal">
             <div class="marker"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-            <h3>Maratón</h3>
-            <div class="dist">42,2 km · Elche</div>
-            <span class="status">2025 · 3:25 ✓</span>
+            <h3>Half Distance</h3>
+            <div class="dist">1,9 km nado · 90 km bici · 21,1 km carrera</div>
+            <span class="status">Gandia 2026 · 4h52 ✓</span>
           </div>
           <div class="stop reveal">
             <div class="marker"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8ccd4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-            <h3>Ironman 70.3</h3>
-            <div class="dist">1,9 km nado · 90 km bici · 21,1 km carrera</div>
-            <span class="status">2027 · En preparación</span>
+            <h3>2 × Half Distance</h3>
+            <div class="dist">Preparación para la distancia completa</div>
+            <span class="status">Antes del verano de 2027</span>
           </div>
           <div class="stop reveal">
             <div class="marker"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8ccd4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg></div>
-            <h3>Ironman</h3>
+            <h3>IRONMAN Calella-Barcelona</h3>
             <div class="dist">3,8 km nado · 180 km bici · 42,2 km carrera</div>
-            <span class="status">2028 · El gran objetivo</span>
+            <span class="status">Oct. 2027 · objetivo sub-11 h</span>
+          </div>
+          <div class="stop reveal">
+            <div class="marker"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8ccd4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Maratón sub-3</h3>
+            <div class="dist">Bajar de 3 horas en 42,2 km</div>
+            <span class="status">2028</span>
           </div>
         </div>
 
@@ -465,11 +498,35 @@
       </div>
     </section>
 
+    <!-- ================= ENDURACE LAB ================= -->
+    <section id="endurace-lab">
+      <div class="wrap">
+        <div class="sec-head"><span class="num">05</span><h2>Endurace Lab</h2></div>
+        <div class="lab reveal">
+          <div>
+            <h3>Entrenamiento online de triatlón y resistencia</h3>
+            <p class="muted">Mi proyecto propio: planes de natación, ciclismo y carrera con un enfoque basado en datos y rendimiento.</p>
+            <div class="cta">
+              <a href="https://www.endurace-lab.com" class="btn btn-primary" target="_blank" rel="noopener">Visitar Endurace Lab
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </a>
+              <a href="https://www.instagram.com/endurace_lab/" class="btn btn-ghost" target="_blank" rel="noopener">@endurace_lab</a>
+            </div>
+          </div>
+          <ul>
+            <li>Planificación semanal de natación, ciclismo y carrera.</li>
+            <li>Ajustes personalizados según tus datos y tu evolución.</li>
+            <li>Seguimiento directo por WhatsApp.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= CONTACTO ================= -->
     <section id="contacto">
       <div class="wrap contact">
         <div class="reveal">
-          <div class="sec-head" style="margin-bottom:16px"><span class="num">05</span></div>
+          <div class="sec-head" style="margin-bottom:16px"><span class="num">06</span></div>
           <h2>¿Hablamos?</h2>
           <p class="muted">Proyectos de datos, oportunidades o simplemente una tirada larga. Escríbeme y te respondo.</p>
           <div class="links">
@@ -509,7 +566,7 @@
     const CONTACT_EMAIL = 'espasa35@gmail.com';
     // Próxima carrera para la cuenta atrás. Pon la fecha cuando tengas la inscripción,
     // p. ej. { name: 'Ironman 70.3 Valencia', date: '2027-04-18T08:00:00' }. Con date: null no se muestra.
-    const NEXT_RACE = { name: 'Ironman 70.3', date: null };
+    const NEXT_RACE = { name: 'IRONMAN Calella-Barcelona', date: null };
 
     // Año del footer
     document.getElementById('year').textContent = new Date().getFullYear();
