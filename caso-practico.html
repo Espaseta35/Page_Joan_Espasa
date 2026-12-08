@@ -595,6 +595,7 @@
       const step = now => { const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
         elx.textContent = nf(target * e, dec) + suf; if (k < 1) requestAnimationFrame(step); };
       matchMedia('(prefers-reduced-motion: reduce)').matches ? elx.textContent = nf(target, dec) + suf : requestAnimationFrame(step);
+      setTimeout(() => { elx.textContent = nf(target, dec) + suf; }, dur + 600); // red de seguridad si no hay animación
     };
     const HB = M.hours_by_group;
     $('splitBar').innerHTML = SPORTS.map(([n, c, ic]) => `<div data-g="${HB[n]}" style="flex-grow:0;flex-basis:0;background:${c}" title="${n}: ${nf(HB[n], 0)} h">${icon(ic)}<span class="t">${nf(HB[n] / M.hours * 100, 0)} %</span></div>`).join('');
