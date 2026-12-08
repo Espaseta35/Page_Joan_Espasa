@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caso práctico: 7 meses de entrenamiento en datos · Joan Espasa</title>
+  <meta name="description" content="Análisis de 282 entrenamientos de triatlón: pipeline de datos, modelo de carga, eficiencia aeróbica, backtest de predicción de maratón y simulación Monte Carlo del IRONMAN Calella-Barcelona.">
+  <meta property="og:title" content="Caso práctico · 7 meses de entrenamiento en datos">
+  <meta property="og:description" content="De archivos FIT a decisiones: carga, eficiencia, predicción y Monte Carlo del IRONMAN.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ff5a1f'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'>JE</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1115; --surface: #171a21; --line: #262a33; --grid: #22262e;
+      --text: #eceef2; --muted: #9aa0ad; --faint: #6b7180;
+      --accent: #ff5a1f; --accent-text: #ff8a5c;
+      /* Paleta categórica validada (modo oscuro): slots 1–3 + gris para "Otros" */
+      --run: #e76624; --bike: #338ced; --swim: #00a888; --other: #4b5160;
+      --z1: #1b64be; --z2: #338ced; --z3: #9dc8f7;
+      --radius: 16px; --maxw: 1080px;
+      --display: "Space Grotesk", system-ui, sans-serif;
+      --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { width: min(var(--maxw), 100% - 48px); margin-inline: auto; }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.15; letter-spacing: -0.02em; }
+    .muted { color: var(--muted); }
+    header { position: sticky; top: 0; z-index: 20; background: #0f1115e6; backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .brand { font-family: var(--display); font-weight: 700; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    header a.back { color: var(--muted); text-decoration: none; font-size: .9rem; }
+    header a.back:hover { color: var(--text); }
+
+    .hero { padding: 72px 0 40px; }
+    .eyebrow { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); background: #ff5a1f1f; padding: 4px 10px; border-radius: 6px; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); max-width: 16em; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p.lead { color: var(--muted); font-size: 1.12rem; max-width: 40em; margin-top: 18px; }
+    .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 40px; }
+    .kpi { background: var(--surface); padding: 18px 20px; }
+    .kpi b { font-family: var(--display); font-size: 1.7rem; display: block; font-variant-numeric: tabular-nums; }
+    .kpi span { color: var(--muted); font-size: .84rem; }
+
+    .tldr { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .finding { border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; background: var(--surface); }
+    .finding b { font-family: var(--display); font-size: 1.5rem; color: var(--accent-text); display: block; }
+    .finding p { color: var(--muted); font-size: .93rem; margin-top: 4px; }
+
+    nav.toc { margin: 56px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    nav.toc a { font-size: .84rem; text-decoration: none; color: var(--muted); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+    nav.toc a:hover { color: var(--text); border-color: var(--muted); }
+
+    section { padding: 72px 0 8px; }
+    .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+    .sec-head .num { font-family: var(--display); color: var(--accent); font-weight: 700; font-size: .95rem; }
+    .sec-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .intro { color: var(--muted); max-width: 46em; margin-bottom: 28px; }
+    .intro strong, .note strong { color: var(--text); font-weight: 600; }
+
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 16px; margin-bottom: 18px; }
+    .panel h3 { font-size: 1.05rem; }
+    .panel .sub { color: var(--muted); font-size: .86rem; margin: 2px 0 12px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .82rem; color: var(--muted); margin-bottom: 8px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+    .legend i.ln { height: 2px; width: 14px; border-radius: 1px; vertical-align: 3px; }
+    .chart { position: relative; width: 100%; }
+    .chart svg { display: block; width: 100%; overflow: visible; }
+    .chart text { font-family: var(--body); fill: var(--muted); font-size: 11px; }
+    .chart .lab { fill: var(--text); font-weight: 600; font-size: 12px; }
+    .note { font-size: .88rem; color: var(--muted); border-left: 2px solid var(--accent); padding: 4px 0 4px 14px; margin: 14px 0 4px; }
+    details.table { margin-top: 10px; font-size: .85rem; }
+    details.table summary { color: var(--muted); cursor: pointer; }
+    details.table table { margin-top: 10px; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .88rem; }
+    th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+    td.hl { color: var(--accent-text); font-weight: 600; }
+    table.txt th, table.txt td { text-align: left; vertical-align: top; }
+    .scroll { overflow-x: auto; }
+
+    .pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
+    .step { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--surface); position: relative; }
+    .step b { font-family: var(--display); font-size: .95rem; display: block; }
+    .step span { color: var(--muted); font-size: .8rem; display: block; margin-top: 4px; line-height: 1.45; }
+    .step small { font-family: ui-monospace, Menlo, monospace; color: var(--accent-text); font-size: .72rem; }
+
+    .big { font-family: var(--display); font-size: 3.2rem; font-weight: 700; color: var(--accent-text); line-height: 1; }
+    .mc { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; }
+    .mc .stat + .stat { margin-top: 18px; }
+    .mc .stat span { display: block; color: var(--muted); font-size: .85rem; margin-top: 4px; }
+
+    #tip { position: fixed; z-index: 50; pointer-events: none; background: #0b0d11; border: 1px solid #3a3f4b; border-radius: 10px; padding: 9px 12px; font-size: .8rem; min-width: 120px; box-shadow: 0 10px 30px #0009; opacity: 0; transition: opacity .1s; }
+    #tip.on { opacity: 1; }
+    #tip .t { color: var(--muted); font-size: .74rem; margin-bottom: 4px; }
+    #tip .r { display: flex; justify-content: space-between; gap: 16px; }
+    #tip .r i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+    #tip b { font-variant-numeric: tabular-nums; }
+
+    ul.next { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    ul.next li { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--surface); color: var(--muted); font-size: .9rem; }
+    ul.next li b { color: var(--text); display: block; margin-bottom: 2px; }
+    footer { border-top: 1px solid var(--line); margin-top: 80px; padding: 28px 0; color: var(--muted); font-size: .86rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: .85em; color: var(--text); }
+
+    @media (max-width: 860px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .tldr, .grid2, .mc, ul.next { grid-template-columns: 1fr; }
+      .pipeline { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html">Joan Espasa<span>.</span></a>
+      <a class="back" href="index.html#deporte">← Volver a la web</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <span class="eyebrow">Caso práctico · Ciencia de datos aplicada al deporte</span>
+      <h1>7 meses de entrenamiento convertidos en <em>decisiones</em>.</h1>
+      <p class="lead">He exportado todos mis entrenamientos de TrainingPeaks (archivos FIT de Apple Watch y Garmin) y los he tratado como trataría un proyecto en el trabajo: pipeline reproducible, auditoría de calidad, modelos con sus supuestos explícitos y validación contra resultados reales. El objetivo: entender qué ha funcionado y cuánto me falta para bajar de 11 horas en el IRONMAN Calella-Barcelona.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="tldr" id="tldr"></div>
+      <nav class="toc" aria-label="Secciones">
+        <a href="#datos">Datos</a><a href="#volumen">Volumen</a><a href="#carga">Carga</a><a href="#intensidad">Intensidad</a>
+        <a href="#eficiencia">Eficiencia</a><a href="#rendimiento">Rendimiento</a><a href="#maraton">Maratón</a>
+        <a href="#ironman">IRONMAN</a><a href="#limites">Límites</a>
+      </nav>
+    </div>
+
+    <!-- 01 DATOS -->
+    <section id="datos">
+      <div class="sec-head"><span class="num">01</span><h2>Datos y pipeline</h2></div>
+      <p class="intro">El 80 % del trabajo fue que los datos fueran fiables. Dos relojes, dos formas de muestrear el pulso y un export que repite archivos: sin esta capa, cualquier modelo posterior habría aprendido ruido.</p>
+      <div class="pipeline">
+        <div class="step"><small>01</small><b>Export</b><span>Zip de TrainingPeaks con archivos <code>.fit.gz</code>.</span></div>
+        <div class="step"><small>02</small><b>Ingesta</b><span>Decodificación FIT, rejilla común de 1 Hz, GPS descartado.</span></div>
+        <div class="step"><small>03</small><b>Limpieza</b><span>Deduplicación entre fuentes, pulsos imposibles, huecos ≤10 s interpolados.</span></div>
+        <div class="step"><small>04</small><b>Modelos</b><span>Carga, eficiencia, curvas de rendimiento, Monte Carlo.</span></div>
+        <div class="step"><small>05</small><b>Publicación</b><span>Solo agregados en un JSON de ~26 KB que pinta esta página.</span></div>
+      </div>
+      <div class="panel">
+        <h3>Auditoría de calidad</h3>
+        <p class="sub">Lo que encontré y qué decisión tomé en cada caso.</p>
+        <div class="scroll"><table id="quality" class="txt"></table></div>
+      </div>
+    </section>
+
+    <!-- 02 VOLUMEN -->
+    <section id="volumen">
+      <div class="sec-head"><span class="num">02</span><h2>Volumen</h2></div>
+      <p class="intro" id="volIntro"></p>
+      <div class="panel">
+        <h3>Horas por semana y deporte</h3>
+        <p class="sub">Semanas de lunes a domingo. "Otros" agrupa tenis, pádel y caminatas.</p>
+        <div class="legend" id="lgSport"></div>
+        <div class="chart" id="chWeekly"></div>
+        <details class="table"><summary>Ver tabla</summary><div class="scroll"><table id="tbWeekly"></table></div></details>
+      </div>
+      <div class="panel">
+        <h3>Horas medias por día de la semana</h3>
+        <p class="sub">La estructura de la semana tipo: el sábado es la tirada larga de bici.</p>
+        <div class="legend" id="lgSport2"></div>
+        <div class="chart" id="chWeekday"></div>
+      </div>
+    </section>
+
+    <!-- 03 CARGA -->
+    <section id="carga">
+      <div class="sec-head"><span class="num">03</span><h2>Carga: forma, fatiga y frescura</h2></div>
+      <p class="intro">Cada sesión se convierte en una carga (<strong>hrTSS</strong>: 100 puntos equivalen a una hora a pulso de umbral) a partir del pulso segundo a segundo. Con esa serie diaria aplico el <strong>modelo de impulso-respuesta</strong> de Banister: la <strong>forma</strong> (CTL) es la media exponencial de 42 días y la <strong>fatiga</strong> (ATL), la de 7. La diferencia, la <strong>frescura</strong> (TSB), indica cómo llegas a una carrera.</p>
+      <div class="panel">
+        <h3>Forma y fatiga</h3>
+        <p class="sub">hrTSS medio diario, ventanas exponenciales de 42 y 7 días.</p>
+        <div class="legend"><span><i class="ln" style="background:var(--bike)"></i>Forma (CTL)</span><span><i class="ln" style="background:var(--run)"></i>Fatiga (ATL)</span></div>
+        <div class="chart" id="chPmc"></div>
+      </div>
+      <div class="panel">
+        <h3>Frescura (TSB) el día de cada carrera</h3>
+        <p class="sub">Positivo = llegas descansado. Las líneas verticales marcan las tres competiciones.</p>
+        <div class="chart" id="chTsb"></div>
+        <p class="note" id="tsbNote"></p>
+      </div>
+    </section>
+
+    <!-- 04 INTENSIDAD -->
+    <section id="intensidad">
+      <div class="sec-head"><span class="num">04</span><h2>Distribución de intensidad</h2></div>
+      <p class="intro" id="zoneIntro"></p>
+      <div class="panel">
+        <h3>Tiempo en cada zona al correr, por mes</h3>
+        <p class="sub" id="zoneSub"></p>
+        <div class="legend"><span><i style="background:var(--z1)"></i>Z1 · suave</span><span><i style="background:var(--z2)"></i>Z2 · umbral (zona gris)</span><span><i style="background:var(--z3)"></i>Z3 · por encima del umbral</span></div>
+        <div class="chart" id="chZones"></div>
+      </div>
+    </section>
+
+    <!-- 05 EFICIENCIA -->
+    <section id="eficiencia">
+      <div class="sec-head"><span class="num">05</span><h2>Eficiencia aeróbica</h2></div>
+      <p class="intro">La pregunta clave: ¿corro más rápido <strong>con el mismo coste cardiaco</strong>? Divido cada carrera en bloques de 1 minuto (sin los 10 primeros, en los que el pulso aún sube), ajusto por mes una regresión velocidad ~ pulso y leo el ritmo predicho a 165 lpm. El intervalo sale de 300 remuestreos bootstrap.</p>
+      <div class="panel">
+        <h3>Ritmo a 165 lpm</h3>
+        <p class="sub">min/km · banda = intervalo de confianza del 90 % · arriba = más rápido</p>
+        <div class="chart" id="chPace"></div>
+        <p class="note" id="paceNote"></p>
+      </div>
+      <div class="panel">
+        <h3>Desacople cardiaco en rodajes de más de una hora</h3>
+        <p class="sub">Cuánto cae la eficiencia (velocidad/pulso) de la primera a la segunda mitad. Por debajo del 5 % se considera buena base aeróbica.</p>
+        <div class="chart" id="chDec"></div>
+        <p class="note" id="decNote"></p>
+      </div>
+    </section>
+
+    <!-- 06 RENDIMIENTO -->
+    <section id="rendimiento">
+      <div class="sec-head"><span class="num">06</span><h2>Curvas de rendimiento</h2></div>
+      <p class="intro">Para cada distancia busco el tramo más rápido dentro de <em>cualquier</em> entrenamiento o carrera (no solo marcas oficiales), con tiempo en movimiento.</p>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Mejores marcas por periodo</h3>
+          <p class="sub">Tramo más rápido dentro de cualquier sesión.</p>
+          <div class="scroll"><table id="tbBests"></table></div>
+          <p class="note" id="csNote"></p>
+        </div>
+        <div class="panel">
+          <h3>Curva de potencia en bici</h3>
+          <p class="sub">Mejor potencia media por duración (rodillo con potenciómetro).</p>
+          <div class="chart" id="chPower"></div>
+          <p class="note" id="ftpNote"></p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Natación: ritmo medio por 100 m en piscina</h3>
+        <p class="sub">Mediana mensual de sesiones de más de 800 m. Incluye descansos, así que es un indicador de tendencia y no un ritmo de competición. Arriba = más rápido.</p>
+        <div class="chart" id="chSwim"></div>
+      </div>
+    </section>
+
+    <!-- 07 MARATÓN -->
+    <section id="maraton">
+      <div class="sec-head"><span class="num">07</span><h2>La maratón, kilómetro a kilómetro</h2></div>
+      <p class="intro" id="marIntro"></p>
+      <div class="panel">
+        <h3>Ritmo por kilómetro</h3>
+        <p class="sub">min/km · la línea horizontal es el ritmo medio · arriba = más rápido</p>
+        <div class="chart" id="chSplits"></div>
+      </div>
+      <div class="panel">
+        <h3>Pulso por kilómetro</h3>
+        <p class="sub">lpm medio en cada kilómetro</p>
+        <div class="chart" id="chSplitsHr"></div>
+      </div>
+      <div class="panel">
+        <h3>Backtest: ¿la habría predicho?</h3>
+        <p class="sub">Tres modelos alimentados <strong>solo con datos anteriores a la carrera</strong>, comparados con el resultado real.</p>
+        <div class="scroll"><table id="tbBacktest" class="txt"></table></div>
+        <p class="note" id="btNote"></p>
+      </div>
+    </section>
+
+    <!-- 08 IRONMAN -->
+    <section id="ironman">
+      <div class="sec-head"><span class="num">08</span><h2>Simulación del IRONMAN Calella-Barcelona</h2></div>
+      <p class="intro">En lugar de dar un tiempo "objetivo", simulo <strong>20.000 carreras</strong> partiendo de lo que ya he hecho (Gandia y la maratón) y con rangos explícitos para lo que aún no sé. El resultado es una distribución: cuánto tardaría hoy y qué disciplina explica la incertidumbre.</p>
+      <div class="panel">
+        <div class="mc">
+          <div>
+            <div class="stat"><div class="big" id="pSub11"></div><span>probabilidad de bajar de 11 h con la forma actual</span></div>
+            <div class="stat"><div class="big" style="font-size:2.2rem;color:var(--text)" id="medTotal"></div><span id="rangeTotal"></span></div>
+          </div>
+          <div>
+            <h3>Distribución del tiempo final</h3>
+            <p class="sub">% de simulaciones en cada tramo de 7,5 min</p>
+            <div class="legend"><span><i style="background:var(--run)"></i>Sub-11 h</span><span><i style="background:var(--other)"></i>11 h o más</span></div>
+            <div class="chart" id="chMc"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Tiempo por segmento</h3>
+          <p class="sub">Mediana e intervalo del 90 %</p>
+          <div class="scroll"><table id="tbMc"></table></div>
+        </div>
+        <div class="panel">
+          <h3>¿De dónde viene la incertidumbre?</h3>
+          <p class="sub">% de la varianza del tiempo final explicada por cada segmento</p>
+          <div class="chart" id="chVar"></div>
+          <p class="note" id="varNote"></p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Supuestos del modelo</h3>
+        <div class="scroll"><table id="tbAssump" class="txt"></table></div>
+      </div>
+    </section>
+
+    <!-- 09 LÍMITES -->
+    <section id="limites">
+      <div class="sec-head"><span class="num">09</span><h2>Limitaciones y siguientes pasos</h2></div>
+      <p class="intro">Un análisis honesto dice también qué no sabe.</p>
+      <ul class="next">
+        <li><b>Pulso óptico en natación</b>El pulso de muñeca en el agua es poco fiable: la carga de natación está probablemente infraestimada.</li>
+        <li><b>Umbral único</b>El LTHR se estima corriendo; en bici suele ser 5–10 lpm más bajo, así que la bici aparece algo más suave de lo que es.</li>
+        <li><b>Siete meses de historia</b>La forma (CTL) arranca con una semilla de 4 semanas y el modelo Monte Carlo no tiene aún una carrera larga de referencia.</li>
+        <li><b>Siguiente: modelo de Banister ajustado</b>Ajustar los parámetros de impulso-respuesta a mi propia eficiencia para planificar la puesta a punto de Calella.</li>
+        <li><b>Siguiente: variables de contexto</b>Temperatura, desnivel y sueño/HRV como covariables de la eficiencia.</li>
+        <li><b>Siguiente: actualización continua</b>Una GitHub Action que regenere el JSON con cada export y mantenga viva esta página.</li>
+      </ul>
+      <p class="note" style="margin-top:24px">El código está en <a href="https://github.com/Espaseta35/Page_Joan_Espasa/tree/main/analysis" target="_blank" rel="noopener">GitHub · /analysis</a>: <code>ingest.py</code> (FIT → tablas limpias) y <code>analyze.py</code> (modelos → JSON). Los datos en bruto no se publican.</p>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© <span id="year"></span> Joan Espasa</span><a href="index.html">Volver a la web</a></div></footer>
+  <div id="tip" role="status" aria-live="polite"></div>
+
+  <script>
+  (async () => {
+    const D = await (await fetch('data/caso-practico.json')).json();
+    const $ = id => document.getElementById(id);
+    const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+    const C = { run: css('--run'), bike: css('--bike'), swim: css('--swim'), other: css('--other'), z1: css('--z1'), z2: css('--z2'), z3: css('--z3'),
+                grid: css('--grid'), line: css('--line'), muted: css('--muted'), text: css('--text'), surface: css('--surface'), accent: css('--accent') };
+    const SPORTS = [['Natación', C.swim], ['Bici', C.bike], ['Carrera', C.run], ['Otros', C.other]];
+    const nf = (v, d = 0) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const pace = m => { let s = Math.round(m * 60); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    const hms = (s, sec = true) => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60;
+      return h ? `${h}h${String(m).padStart(2, '0')}${sec ? ':' + String(r).padStart(2, '0') : ''}` : `${m}:${String(r).padStart(2, '0')}`; };
+    const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    const dlab = s => { const d = new Date(s + 'T12:00:00'); return `${d.getDate()} ${MES[d.getMonth()]}`; };
+    const mlab = s => MES[+s.slice(5, 7) - 1];
+    $('year').textContent = new Date().getFullYear();
+
+    // ---------- tooltip ----------
+    const tip = $('tip');
+    const showTip = (e, title, rows) => {
+      tip.innerHTML = `<div class="t">${title}</div>` + rows.map(([n, v, c]) => `<div class="r"><span>${c ? `<i style="background:${c}"></i>` : ''}${n}</span><b>${v}</b></div>`).join('');
+      tip.classList.add('on');
+      const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 10), y = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 10);
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    };
+    const hideTip = () => tip.classList.remove('on');
+
+    // ---------- mini librería SVG ----------
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; };
+    const lin = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0 || 1) * (r1 - r0);
+    const niceTicks = (lo, hi, n = 4) => { const step0 = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(step0)), e = step0 / p;
+      const step = (e >= 5 ? 5 : e >= 2 ? 2 : 1) * p; const out = []; for (let v = Math.floor(lo / step + 1e-9) * step; v < hi + step - 1e-9; v += step) out.push(+v.toFixed(6)); return out; };
+    const charts = [];
+    const register = (id, draw) => { charts.push(() => { const box = $(id); box.innerHTML = ''; draw(box, box.clientWidth); }); };
+    const frame = (box, w, h, m) => { const svg = el('svg', { viewBox: `0 0 ${w} ${h}`, height: h, role: 'img' }, box); return { svg, iw: w - m.l - m.r, ih: h - m.t - m.b, g: el('g', { transform: `translate(${m.l},${m.t})` }, svg) }; };
+    const yAxis = (g, iw, y, ticks, fmt) => ticks.forEach(t => { el('line', { x1: 0, x2: iw, y1: y(t), y2: y(t), stroke: C.grid, 'stroke-width': 1 }, g);
+      el('text', { x: -8, y: y(t) + 4, 'text-anchor': 'end' }, g).textContent = fmt(t); });
+    const roundTop = (x, y, w, h, r = 4) => { r = Math.min(r, h, w / 2); return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; };
+    const roundRight = (x, y, w, h, r = 4) => { r = Math.min(r, w, h / 2); return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`; };
+
+    // Columnas apiladas. rows: [{label, tip, values:[...]}], series: [[name,color],...]
+    function stacked(box, w, { rows, series, h = 260, yFmt = v => v, valFmt = v => v, xEvery = 1, norm = false, threshold = null }) {
+      const m = { t: 10, r: 8, b: 26, l: 40 };
+      const { g, iw, ih } = frame(box, w, h, m);
+      const tot = rows.map(r => r.values.reduce((a, b) => a + b, 0));
+      const max = norm ? 1 : Math.max(...tot) * 1.08;
+      const ticks = norm ? [0, .25, .5, .75, 1] : niceTicks(0, max);
+      const y = lin(0, norm ? 1 : ticks[ticks.length - 1], ih, 0);
+      yAxis(g, iw, y, ticks, yFmt);
+      const band = iw / rows.length, bw = Math.min(24, band - 2);
+      rows.forEach((r, i) => {
+        const x = i * band + (band - bw) / 2; let acc = 0;
+        const vals = norm ? r.values.map(v => v / (tot[i] || 1)) : r.values;
+        const last = vals.reduce((li, v, k) => v > 0 ? k : li, -1);
+        vals.forEach((v, k) => {
+          if (v <= 0) return;
+          const y0 = y(acc), y1 = y(acc + v); acc += v;
+          const hh = Math.max(0, y0 - y1 - (k === last ? 0 : 2));
+          el('path', { d: k === last ? roundTop(x, y1, bw, y0 - y1) : `M${x},${y1 + 2}h${bw}v${hh}h${-bw}Z`, fill: r.colors ? r.colors[k] : series[k][1] }, g);
+        });
+        const hit = el('rect', { x: i * band, y: 0, width: band, height: ih, fill: 'transparent' }, g);
+        hit.addEventListener('mousemove', e => showTip(e, r.tip || r.label, series.map(([n, c], k) => [n, valFmt(norm ? r.values[k] / (tot[i] || 1) : r.values[k]), c]).filter((_, k) => r.values[k] > 0 || norm)));
+        hit.addEventListener('mouseleave', hideTip);
+        if (i % xEvery === 0) el('text', { x: i * band + band / 2, y: ih + 18, 'text-anchor': 'middle' }, g).textContent = r.label;
+      });
+      if (threshold) { const tx = threshold.index * band; el('line', { x1: tx, x2: tx, y1: -6, y2: ih, stroke: C.text, 'stroke-width': 1 }, g);
+        el('text', { x: tx + 6, y: 4, class: 'lab' }, g).textContent = threshold.label; }
+      el('line', { x1: 0, x2: iw, y1: ih, y2: ih, stroke: C.line }, g);
+    }
+
+    // Líneas sobre eje temporal o categórico. series: [{name,color,pts:[{x,y}]}], band: [{x,lo,hi}]
+    function lines(box, w, { series, h = 260, yFmt, tipFmt, xFmt, xTicks, yMin, yMax, reverse = false, band, bandColor, markers = [], ref = null, dots = false, zero = false, tipTitle }) {
+      const m = { t: 14, r: 56, b: 26, l: 44 };
+      const { g, iw, ih } = frame(box, w, h, m);
+      const xs = series[0].pts.map(p => p.x);
+      const x = lin(xs[0], xs[xs.length - 1], 0, iw);
+      const ticks = niceTicks(yMin, yMax, 4);
+      const y = reverse ? lin(ticks[0], ticks[ticks.length - 1], 0, ih) : lin(ticks[0], ticks[ticks.length - 1], ih, 0);
+      yAxis(g, iw, y, ticks, yFmt);
+      if (zero) el('line', { x1: 0, x2: iw, y1: y(0), y2: y(0), stroke: C.muted, 'stroke-width': 1 }, g);
+      xTicks.forEach(t => el('text', { x: x(t.x), y: ih + 18, 'text-anchor': 'middle' }, g).textContent = t.label);
+      if (band) el('path', { d: 'M' + band.map(b => `${x(b.x)},${y(b.hi)}`).join('L') + 'L' + band.slice().reverse().map(b => `${x(b.x)},${y(b.lo)}`).join('L') + 'Z', fill: bandColor, opacity: .16 }, g);
+      if (ref) { el('line', { x1: 0, x2: iw, y1: y(ref.y), y2: y(ref.y), stroke: C.muted, 'stroke-width': 1 }, g);
+        el('text', { x: iw + 6, y: y(ref.y) + 4 }, g).textContent = ref.label; }
+      markers.forEach(mk => { el('line', { x1: x(mk.x), x2: x(mk.x), y1: 0, y2: ih, stroke: C.muted, 'stroke-width': 1 }, g);
+        el('text', { x: x(mk.x) + 4, y: 10, class: 'lab', style: 'font-size:11px' }, g).textContent = mk.label; });
+      series.forEach(s => {
+        const pts = s.pts.filter(p => p.y != null);
+        el('path', { d: 'M' + pts.map(p => `${x(p.x)},${y(p.y)}`).join('L'), fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, g);
+        if (dots) pts.forEach(p => el('circle', { cx: x(p.x), cy: y(p.y), r: 4, fill: s.color, stroke: C.surface, 'stroke-width': 2 }, g));
+        const lp = pts[pts.length - 1];
+        el('circle', { cx: x(lp.x), cy: y(lp.y), r: 4, fill: s.color, stroke: C.surface, 'stroke-width': 2 }, g);
+        el('text', { x: x(lp.x) + 8, y: y(lp.y) + 4, class: 'lab' }, g).textContent = yFmt(lp.y);
+      });
+      // capa de hover: cruz + tooltip
+      const cross = el('line', { y1: 0, y2: ih, stroke: C.muted, 'stroke-width': 1, opacity: 0 }, g);
+      const hit = el('rect', { width: iw, height: ih, fill: 'transparent' }, g);
+      hit.addEventListener('mousemove', e => {
+        const r = hit.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * iw;
+        let i = 0, best = Infinity; xs.forEach((v, k) => { const d = Math.abs(x(v) - px); if (d < best) { best = d; i = k; } });
+        cross.setAttribute('x1', x(xs[i])); cross.setAttribute('x2', x(xs[i])); cross.setAttribute('opacity', 1);
+        showTip(e, tipTitle(i), series.map(s => [s.name, s.pts[i].y == null ? '—' : tipFmt(s.pts[i].y, i), s.color]));
+      });
+      hit.addEventListener('mouseleave', () => { cross.setAttribute('opacity', 0); hideTip(); });
+    }
+
+    // Barras horizontales (una serie)
+    function hbars(box, w, { rows, color, fmt, max }) {
+      const rh = 34, m = { t: 4, r: 56, b: 4, l: 96 };
+      const { g, iw } = frame(box, w, rows.length * rh + m.t + m.b, m);
+      const x = lin(0, max || Math.max(...rows.map(r => r.v)), 0, iw);
+      rows.forEach((r, i) => {
+        const yy = i * rh + (rh - 18) / 2;
+        el('text', { x: -10, y: yy + 13, 'text-anchor': 'end', style: `fill:${C.text}` }, g).textContent = r.label;
+        el('path', { d: roundRight(0, yy, Math.max(2, x(r.v)), 18), fill: r.color || color }, g);
+        el('text', { x: x(r.v) + 8, y: yy + 13, class: 'lab' }, g).textContent = fmt(r.v);
+      });
+    }
+
+    // ---------- KPIs y hallazgos ----------
+    const M = D.meta, PH = D.pace_at_hr.months, mar = D.races.marathon, IM = D.ironman;
+    const firstP = PH[0], lastP = PH[PH.length - 1];
+    const gain = (1 - lastP.pace / firstP.pace) * 100;
+    $('kpis').innerHTML = [
+      [nf(M.sessions), 'entrenamientos'], [nf(M.hours, 0) + ' h', 'de entrenamiento'], [nf(M.km['Bici']) + ' km', 'en bici'],
+      [nf(M.km['Carrera']) + ' km', 'corriendo'], [nf(M.km['Natación']) + ' km', 'nadando']
+    ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+    const bt = mar.backtest;
+    $('tldr').innerHTML = [
+      [`−${nf(gain, 0)} %`, `de tiempo por km al mismo pulso: de ${pace(firstP.pace)} a ${pace(lastP.pace)} min/km a ${D.pace_at_hr.ref_hr} lpm entre ${mlab(firstP.month)} y ${mlab(lastP.month)}. Comprobado que no es un efecto del cambio de reloj.`],
+      [hms(mar.total), `en la maratón: ${hms(Math.abs(bt.pred_hr - mar.total), false).replace('0h', '')} min más rápido que el mejor de los tres modelos predictivos. Llegué fresco (TSB +${nf(mar.tsb, 0)}) tras una buena puesta a punto.`],
+      [`${nf(D.zones['Carrera'][1] * 100, 0)} %`, 'del tiempo corriendo cae en la "zona gris" del umbral. Es la mayor palanca de mejora: más rodaje suave y menos tempo involuntario.'],
+      [`${nf(IM.p_sub11 * 100, 0)} %`, `de probabilidad de bajar de 11 h en Calella con la forma actual (mediana ${hms(IM.q_total[2], false)}). La carrera a pie explica el ${nf(IM.variance_share['Carrera'] * 100, 0)} % de la incertidumbre.`]
+    ].map(([b, p]) => `<div class="finding"><b>${b}</b><p>${p}</p></div>`).join('');
+
+    // ---------- 01 calidad ----------
+    $('quality').innerHTML = '<tr><th>Problema</th><th>Magnitud</th><th>Decisión</th></tr>' + [
+      ['Archivos multideporte repetidos en el export', `${M.sessions_raw} sesiones en ${M.files} archivos únicos`, 'Leer cada archivo una sola vez'],
+      ['Mismo entrenamiento en Apple Health y Garmin', `${M.duplicates} duplicado`, 'Solapamiento >50 % → quedarse con el de más señales'],
+      ['Pulso de Apple Watch cada ~5 s', '~20 % de segundos con dato', 'Rejilla de 1 Hz e interpolar huecos ≤10 s'],
+      ['Sesiones sin pulso (bici en rodillo, natación)', `${M.imputed} sesiones · ${nf(M.imputed_hours, 1)} h`, 'Imputar la carga con la mediana de hrTSS/h de su deporte'],
+      ['Picos de pulso imposibles', `máximo bruto ${M.hrmax_raw} lpm`, `Estimadores robustos: FCmáx ${M.hrmax}, LTHR ${M.lthr}`],
+      ['Cambio de reloj (Garmin desde ' + dlab(M.garmin_from) + ')', 'posible sesgo de medida', 'Prueba de sensibilidad: mismo mes, ambos relojes (§05)'],
+      ['Coordenadas GPS', 'en todos los archivos', 'Descartadas en la ingesta: nunca llegan al análisis'],
+    ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+    // ---------- 02 volumen ----------
+    const sportLegend = SPORTS.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
+    $('lgSport').innerHTML = $('lgSport2').innerHTML = sportLegend;
+    const W = D.weekly.filter(w => SPORTS.some(([n]) => w[n] > 0));
+    const wTot = W.map(w => SPORTS.reduce((a, [n]) => a + w[n], 0));
+    const avgW = wTot.reduce((a, b) => a + b, 0) / wTot.length, maxW = Math.max(...wTot), maxWi = wTot.indexOf(maxW);
+    $('volIntro').innerHTML = `Una media de <strong>${nf(avgW, 1)} h por semana</strong>, con un pico de ${nf(maxW, 1)} h la semana del ${dlab(W[maxWi].week)}. La bici concentra el ${nf(M.hours_by_group['Bici'] / M.hours * 100, 0)} % del tiempo: es el segmento más largo del IRONMAN y el que más volumen admite sin impacto.`;
+    register('chWeekly', (box, w) => stacked(box, w, {
+      rows: W.map(r => ({ label: dlab(r.week), tip: 'Semana del ' + dlab(r.week), values: SPORTS.map(([n]) => r[n]) })),
+      series: SPORTS, yFmt: v => v + ' h', valFmt: v => nf(v, 1) + ' h', xEvery: w < 600 ? 6 : 3 }));
+    $('tbWeekly').innerHTML = '<tr><th>Semana</th>' + SPORTS.map(([n]) => `<th>${n}</th>`).join('') + '<th>Total</th></tr>' +
+      W.map((r, i) => `<tr><td>${dlab(r.week)}</td>${SPORTS.map(([n]) => `<td>${nf(r[n], 1)}</td>`).join('')}<td>${nf(wTot[i], 1)}</td></tr>`).join('');
+    const DOW = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+    register('chWeekday', (box, w) => stacked(box, w, { h: 220,
+      rows: D.weekday.map(r => ({ label: w < 600 ? DOW[r.dow].slice(0, 2) : DOW[r.dow], values: SPORTS.map(([n]) => r[n]) })),
+      series: SPORTS, yFmt: v => nf(v, 1) + ' h', valFmt: v => nf(v, 2) + ' h' }));
+
+    // ---------- 03 carga ----------
+    const P = D.pmc, pIdx = d => P.findIndex(p => p.d === d);
+    const monthTicks = P.map((p, i) => ({ x: i, d: p.d })).filter(p => p.d.endsWith('-01')).map(p => ({ x: p.x, label: mlab(p.d) }));
+    const RACES = [{ d: '2026-09-05', label: 'Olímpico' }, { d: '2026-10-17', label: 'Gandia' }, { d: mar.date, label: 'Maratón' }];
+    const ctlMax = Math.max(...P.map(p => Math.max(p.ctl, p.atl)));
+    register('chPmc', (box, w) => lines(box, w, {
+      series: [{ name: 'Forma (CTL)', color: C.bike, pts: P.map((p, i) => ({ x: i, y: p.ctl })) }, { name: 'Fatiga (ATL)', color: C.run, pts: P.map((p, i) => ({ x: i, y: p.atl })) }],
+      yMin: 0, yMax: ctlMax * 1.05, yFmt: v => nf(v), tipFmt: v => nf(v, 1), xTicks: monthTicks, tipTitle: i => dlab(P[i].d),
+      markers: RACES.map(r => ({ x: pIdx(r.d), label: '' })) }));
+    const tsbV = P.map(p => p.tsb).filter(v => v != null);
+    register('chTsb', (box, w) => lines(box, w, { h: 200,
+      series: [{ name: 'Frescura (TSB)', color: C.swim, pts: P.map((p, i) => ({ x: i, y: p.tsb })) }],
+      yMin: Math.min(...tsbV), yMax: Math.max(...tsbV), yFmt: v => (v > 0 ? '+' : '') + nf(v), tipFmt: v => (v > 0 ? '+' : '') + nf(v, 1), xTicks: monthTicks, zero: true,
+      tipTitle: i => dlab(P[i].d), markers: RACES.map(r => ({ x: pIdx(r.d), label: r.label })) }));
+    const acwrMax = Math.max(...P.map(p => p.acwr || 0));
+    $('tsbNote').innerHTML = `Llegué a las tres carreras con frescura positiva (olímpico +${nf(D.races.sep.tsb, 0)}, Gandia +${nf(D.races.gandia.tsb, 0)}, maratón +${nf(mar.tsb, 0)}): las puestas a punto funcionaron. Además, el <strong>ratio de carga aguda:crónica</strong> (ACWR) nunca pasó de ${nf(acwrMax, 2)}, por debajo del umbral de riesgo de lesión de 1,5: una progresión de carga controlada.`;
+
+    // ---------- 04 intensidad ----------
+    const zr = D.zones['Carrera'];
+    $('zoneIntro').innerHTML = `Con un umbral estimado de <strong>${M.lthr} lpm</strong> (la mediana de mis 5 mejores medias de 30 min) divido el tiempo en tres zonas. Los modelos de entrenamiento de resistencia más estudiados recomiendan un reparto <strong>polarizado</strong>: unos 80 % suave y 20 % intenso, con poco tiempo en medio. Corriendo, mi reparto es ${nf(zr[0] * 100, 0)} / ${nf(zr[1] * 100, 0)} / ${nf(zr[2] * 100, 0)}: <strong>demasiado tiempo en la zona gris</strong>, sobre todo al empezar (mayo) y en el bloque de maratón (octubre-noviembre). En bici y natación el reparto sí es mayoritariamente suave.`;
+    $('zoneSub').textContent = `Z1 < ${Math.round(.89 * M.lthr)} lpm (89 % del umbral) · Z2 ${Math.round(.89 * M.lthr)}–${M.lthr} lpm · Z3 > ${M.lthr} lpm.`;
+    register('chZones', (box, w) => stacked(box, w, { h: 220, norm: true,
+      rows: D.zones_month.filter(r => r.n >= 4).map(r => ({ label: mlab(r.month), values: r.z })),
+      series: [['Z1 · suave', C.z1], ['Z2 · umbral', C.z2], ['Z3 · alta', C.z3]], yFmt: v => nf(v * 100) + ' %', valFmt: v => nf(v * 100, 0) + ' %' }));
+
+    // ---------- 05 eficiencia ----------
+    const paceMin = Math.min(...PH.map(p => p.lo)), paceMax = Math.max(...PH.map(p => p.hi));
+    register('chPace', (box, w) => lines(box, w, {
+      series: [{ name: `Ritmo a ${D.pace_at_hr.ref_hr} lpm`, color: C.run, pts: PH.map((p, i) => ({ x: i, y: p.pace })) }],
+      band: PH.map((p, i) => ({ x: i, lo: p.lo, hi: p.hi })), bandColor: C.run, dots: true, reverse: true,
+      yMin: paceMin - .05, yMax: paceMax + .05, yFmt: pace, tipFmt: (v, i) => `${pace(v)} /km (${pace(PH[i].lo)}–${pace(PH[i].hi)})`,
+      xTicks: PH.map((p, i) => ({ x: i, label: mlab(p.month) })), tipTitle: i => `${mlab(PH[i].month)} · ${PH[i].n} bloques de 1 min` }));
+    const dc = D.pace_at_hr.device_check;
+    $('paceNote').innerHTML = `<strong>Control de sesgo de dispositivo.</strong> En ${mlab(dc.month)} usé los dos relojes. Ajustando el modelo por separado, Apple Watch da ${pace(dc.apple_health)} y Garmin ${pace(dc.garmin)} min/km a ${D.pace_at_hr.ref_hr} lpm: una diferencia de ${Math.round(Math.abs(dc.apple_health - dc.garmin) * 60)} s, despreciable frente a la mejora de ${Math.round((firstP.pace - lastP.pace) * 60)} s/km. Además, la mejora ya era visible antes de estrenar el Garmin y a pesar del calor del verano, que sube el pulso.`;
+    const DEC = D.decoupling.filter(d => d.date !== mar.date);
+    register('chDec', (box, w) => {
+      const m = { t: 14, r: 20, b: 26, l: 44 }, { g, iw, ih } = frame(box, w, 220, m);
+      const t0 = +new Date(P[0].d), t1 = +new Date(P[P.length - 1].d), x = lin(t0, t1, 0, iw);
+      const ys = DEC.map(d => d.dec), ticks = niceTicks(Math.min(0, ...ys), Math.max(...ys));
+      const y = lin(ticks[0], ticks[ticks.length - 1], ih, 0);
+      yAxis(g, iw, y, ticks, v => v + ' %');
+      el('line', { x1: 0, x2: iw, y1: y(5), y2: y(5), stroke: C.muted }, g);
+      el('text', { x: iw - 4, y: y(5) - 6, 'text-anchor': 'end' }, g).textContent = 'umbral del 5 %';
+      monthTicks.forEach(t => el('text', { x: x(+new Date(P[t.x].d)), y: ih + 18, 'text-anchor': 'middle' }, g).textContent = t.label);
+      DEC.forEach(d => { const c = el('circle', { cx: x(+new Date(d.date)), cy: y(d.dec), r: 5, fill: C.run, stroke: C.surface, 'stroke-width': 2 }, g);
+        const hit = el('circle', { cx: x(+new Date(d.date)), cy: y(d.dec), r: 12, fill: 'transparent' }, g);
+        hit.addEventListener('mousemove', e => showTip(e, dlab(d.date), [['Distancia', nf(d.km, 1) + ' km'], ['Desacople', nf(d.dec, 1) + ' %', C.run]]));
+        hit.addEventListener('mouseleave', hideTip); });
+    });
+
+    const avgDec = (a, b) => { const v = DEC.filter(d => d.date >= a && d.date < b).map(d => d.dec); return v.reduce((x, y) => x + y, 0) / v.length; };
+    $('decNote').innerHTML = `El desacople medio pasa de <strong>${nf(avgDec('2026-06-01', '2026-08-01'), 1)} %</strong> en junio-julio a <strong>${nf(avgDec('2026-10-01', '2026-12-01'), 1)} %</strong> en octubre-noviembre: aguanto mejor el ritmo en las tiradas largas sin que se dispare el pulso. Es la base aeróbica que pide una maratón tras 180 km de bici.`;
+
+    // ---------- 06 rendimiento ----------
+    const B = D.bests, DL = ['1 km', '5 km', '10 km', '21,1 km', '30 km'];
+    $('tbBests').innerHTML = '<tr><th>Distancia</th>' + B.map(b => `<th>${b.period}</th>`).join('') + '</tr>' +
+      DL.map(d => { const vals = B.map(b => b[d]); const best = Math.min(...vals.filter(Boolean));
+        return `<tr><td>${d}</td>${vals.map(v => `<td class="${v === best ? 'hl' : ''}">${v ? hms(v) : '—'}</td>`).join('')}</tr>`; }).join('');
+    $('csNote').innerHTML = `<strong>Velocidad crítica</strong> (modelo de 2 parámetros con las mejores marcas de 3 a 20 min): <strong>${pace(D.cs.cs_pace)} min/km</strong>, el ritmo teórico sostenible en torno a 30–40 min, con una reserva anaeróbica D′ de ${nf(D.cs.dprime)} m.`;
+    const PW = D.bike.curve, tl = t => t < 60 ? t + ' s' : t < 3600 ? t / 60 + ' min' : t / 3600 + ' h';
+    register('chPower', (box, w) => hbars(box, w, { rows: PW.map(p => ({ label: tl(p.t), v: p.w })), color: C.bike, fmt: v => v + ' W' }));
+    $('ftpNote').innerHTML = `<strong>FTP estimado: ${D.bike.ftp} W</strong> (95 % de la mejor potencia de 20 min). Cuadra con los ${nf(IM.bike_kmh, 1)} km/h medidos en la bici de Gandia, una comprobación cruzada útil (ver §08).`;
+    const SW = D.swim.filter(s => s.n >= 2);
+    register('chSwim', (box, w) => lines(box, w, { h: 200,
+      series: [{ name: 'Ritmo /100 m', color: C.swim, pts: SW.map((s, i) => ({ x: i, y: s.pace / 60 })) }], dots: true, reverse: true,
+      yMin: Math.min(...SW.map(s => s.pace)) / 60 - .05, yMax: Math.max(...SW.map(s => s.pace)) / 60 + .05, yFmt: pace,
+      tipFmt: (v, i) => `${pace(v)} /100 m · ${nf(SW[i].km, 1)} km`, xTicks: SW.map((s, i) => ({ x: i, label: mlab(s.month) })), tipTitle: i => `${mlab(SW[i].month)} · ${SW[i].n} sesiones` }));
+
+    // ---------- 07 maratón ----------
+    const K = mar.km, avgPace = mar.total / 60 / 42.195;
+    const neg = mar.second_half - mar.first_half;
+    $('marIntro').innerHTML = `${dlab(mar.date)} de 2026: <strong>${hms(mar.total)}</strong> en movimiento. Primera media en ${hms(mar.first_half)} y segunda en ${hms(mar.second_half)}: ${neg > 0 ? `<strong>${Math.round(neg / 60)} min de pérdida</strong> en la segunda mitad, concentrada en los últimos 3 km, mientras el pulso seguía subiendo (deriva cardiaca). El ritmo fue muy estable hasta el km 39: el muro llegó tarde.` : 'segunda mitad más rápida (negative split).'}`;
+    register('chSplits', (box, w) => lines(box, w, {
+      series: [{ name: 'Ritmo', color: C.run, pts: K.map((k, i) => ({ x: i, y: k.pace })) }], reverse: true, ref: { y: avgPace, label: pace(avgPace) },
+      yMin: Math.min(...K.map(k => k.pace)) - .1, yMax: Math.max(...K.map(k => k.pace)) + .1, yFmt: pace, tipFmt: v => pace(v) + ' /km',
+      xTicks: K.filter(k => k.km % 5 === 0).map(k => ({ x: k.km - 1, label: 'km ' + k.km })), tipTitle: i => 'Kilómetro ' + K[i].km }));
+    register('chSplitsHr', (box, w) => lines(box, w, { h: 200,
+      series: [{ name: 'Pulso', color: C.bike, pts: K.map((k, i) => ({ x: i, y: k.hr })) }],
+      yMin: Math.min(...K.map(k => k.hr)) - 2, yMax: Math.max(...K.map(k => k.hr)) + 2, yFmt: v => nf(v), tipFmt: v => nf(v) + ' lpm',
+      xTicks: K.filter(k => k.km % 5 === 0).map(k => ({ x: k.km - 1, label: 'km ' + k.km })), tipTitle: i => 'Kilómetro ' + K[i].km }));
+    const err = p => `${p > mar.total ? '+' : '−'}${hms(Math.abs(p - mar.total), false).replace(/^0h/, '')} (${nf((p / mar.total - 1) * 100, 1)} %)`;
+    $('tbBacktest').innerHTML = '<tr><th>Modelo</th><th>Entrada</th><th>Predicción</th><th>Error</th></tr>' + [
+      ['Riegel clásico (exp. 1,06)', 'mejor media maratón previa', bt.pred_classic],
+      [`Riegel personal (exp. ${nf(bt.exponent, 2)})`, 'ajuste log-log 5 / 10 / 21 km', bt.pred_personal],
+      ['Fisiológico (pulso → ritmo)', `regresión 6 semanas, a ${nf(bt.hr_ref)} lpm`, bt.pred_hr],
+    ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${hms(r[2])}</td><td>${err(r[2])}</td></tr>`).join('') +
+      `<tr><td><strong>Real</strong></td><td></td><td class="hl">${hms(mar.total)}</td><td></td></tr>`;
+    $('btNote').innerHTML = `Los tres modelos fueron <strong>pesimistas</strong>. Las fórmulas basadas en récords fallan porque mis "mejores marcas" previas salían de entrenamientos o del final de un triatlón, no de esfuerzos máximos: es un sesgo de selección de los datos. El modelo fisiológico, que usa la relación pulso-ritmo de las 6 semanas previas, es el que menos se equivoca (${nf((bt.pred_hr / mar.total - 1) * 100, 1)} %). El resto se explica por la puesta a punto (TSB +${nf(mar.tsb, 0)}) y el efecto competición.`;
+
+    // ---------- 08 IRONMAN ----------
+    $('pSub11').textContent = nf(IM.p_sub11 * 100, 0) + ' %';
+    $('medTotal').textContent = hms(IM.q_total[2], false);
+    $('rangeTotal').textContent = `tiempo mediano · el 90 % de las simulaciones entre ${hms(IM.q_total[0], false)} y ${hms(IM.q_total[4], false)}`;
+    const H = IM.hist.filter(b => b.share > 0.0004);
+    const i11 = H.findIndex(b => b.h >= 11);
+    register('chMc', (box, w) => stacked(box, w, { h: 230,
+      rows: H.map(b => ({ label: b.h % 0.5 === 0 ? hms(b.h * 3600, false) : '', tip: `${hms(b.h * 3600, false)}–${hms((b.h + .125) * 3600, false)}`, values: [b.share], colors: [b.h < 11 ? C.run : C.other] })),
+      series: [['Simulaciones', C.run]], yFmt: v => nf(v * 100) + ' %', valFmt: v => nf(v * 100, 1) + ' %', threshold: { index: i11, label: '11 h' } }));
+    const seg = [['Natación (3,8 km)', IM.q_swim], ['Bici (180 km)', IM.q_bike], ['Carrera (42,2 km)', IM.q_run], ['Total', IM.q_total]];
+    $('tbMc').innerHTML = '<tr><th>Segmento</th><th>P5</th><th>Mediana</th><th>P95</th></tr>' +
+      seg.map(([n, q]) => `<tr><td>${n}</td><td>${hms(q[0], false)}</td><td class="hl">${hms(q[2], false)}</td><td>${hms(q[4], false)}</td></tr>`).join('');
+    const VS = Object.entries(IM.variance_share).map(([k, v]) => ({ label: k, v: v * 100 })).sort((a, b) => b.v - a.v);
+    register('chVar', (box, w) => hbars(box, w, { rows: VS, color: C.run, fmt: v => nf(v, v < 1 ? 1 : 0) + ' %', max: 100 }));
+    $('varNote').innerHTML = `<strong>Conclusión práctica:</strong> la maratón tras 180 km de bici decide la carrera. Cada minuto de incertidumbre se reduce sobre todo entrenando la carrera a pie con fatiga (transiciones bici-carrera largas) y con una estrategia de nutrición probada.`;
+    const legs = Object.fromEntries(D.races.gandia.legs.filter(l => l.leg !== 'Transición').map(l => [l.leg, l]));
+    $('tbAssump').innerHTML = '<tr><th>Segmento</th><th>Punto de partida (dato real)</th><th>Supuesto</th></tr>' + [
+      ['Natación', `${hms(legs['Natación'].sec)} en los 1,9 km de Gandia`, 'Doble distancia, entre 0 y 8 % más lento por km'],
+      ['Bici', `${nf(IM.bike_kmh, 1)} km/h medidos en Gandia (81,1 km por GPS, sin cortes de señal)`, 'Entre 1 y 8 % más lento: menor intensidad sostenible y recorrido más ondulado'],
+      ['Carrera', `${hms(mar.total)} en maratón aislada`, 'Maratón de IRONMAN ~25 % más lenta (log-normal, σ = 0,07), lo habitual en grupos de edad'],
+      ['Transiciones', 'T1 + T2 de Gandia ≈ 6 min', 'Entre 6 y 12 min (carpas y más distancia en un IRONMAN)'],
+    ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+    // ---------- render + responsive ----------
+    const renderAll = () => charts.forEach(f => f());
+    renderAll();
+    let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(renderAll, 120); }).observe(document.querySelector('main'));
+  })();
+  </script>
+</body>
+</html>

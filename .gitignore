@@ -5,3 +5,4 @@
 *.fit
 *.fit.gz
 data_raw/
+__pycache__/

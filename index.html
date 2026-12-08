@@ -176,6 +176,11 @@
     .result[data-race] { cursor: pointer; transition: background .15s; }
     .result[data-race]:hover { background: #171a21; }
 
+    .case-cta { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; padding: 20px 24px; border: 1px solid #ff5a1f66; border-radius: var(--radius); background: #ff5a1f12; text-decoration: none; transition: border-color .15s, background .15s; }
+    .case-cta:hover { border-color: var(--accent); background: #ff5a1f1f; }
+    .case-cta b { display: block; color: #fff; font-family: var(--display); font-size: 1.1rem; }
+    .case-cta small { color: #9aa0ad; font-size: .88rem; }
+    .case-cta .arrow { color: #ff8a5c; font-weight: 600; white-space: nowrap; }
     /* Mapa de carreras */
     .race-map-wrap { position: relative; border: 1px solid #262a33; border-radius: var(--radius); overflow: hidden; }
     #raceMap { height: 460px; background: #0f1115; }
@@ -478,6 +483,13 @@
             <p class="muted">Análisis y predicción del mercado bursátil español con modelos de series temporales para identificar patrones y tendencias.</p>
             <div class="pills"><span class="pill">Series temporales</span><span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">Statsmodels</span></div>
           </article>
+          <article class="card reveal" style="grid-column:1/-1;border-color:var(--accent)">
+            <span class="tag">Caso práctico</span>
+            <h3>7 meses de entrenamiento convertidos en decisiones</h3>
+            <p class="muted">Pipeline de 282 entrenamientos (archivos FIT de Apple Watch y Garmin): auditoría de calidad, modelo de carga, eficiencia aeróbica con bootstrap, backtest de predicción de maratón y simulación Monte Carlo del IRONMAN.</p>
+            <div class="pills"><span class="pill hot">Python</span><span class="pill">Pandas</span><span class="pill">Bootstrap</span><span class="pill">Monte Carlo</span><span class="pill">Visualización</span></div>
+            <a href="caso-practico.html" class="btn btn-primary" style="align-self:flex-start;margin-top:8px">Ver el caso práctico →</a>
+          </article>
         </div>
       </div>
     </section>
@@ -490,7 +502,7 @@
 
         <h3 class="sub">Resultados</h3>
         <div class="results">
-          <div class="result reveal" data-race="toledo"><span class="date">oct. 2026</span><span class="race">Maratón de Toledo<small>42,2 km · ~300 m de desnivel positivo</small></span><span class="time pb">3h12</span></div>
+          <div class="result reveal" data-race="toledo"><span class="date">nov. 2026</span><span class="race">Maratón de Toledo<small>42,2 km · ~300 m de desnivel positivo</small></span><span class="time pb">3h12</span></div>
           <div class="result reveal" data-race="gandia"><span class="date">oct. 2026</span><span class="race">ICAN Gandia · Half Distance<small>Debut en media distancia · media maratón final en 1h41:17</small></span><span class="time pb">4h52:16</span></div>
           <div class="result reveal" data-race="elche"><span class="date">nov. 2025</span><span class="race">Maratón de Elche-Alicante<small>42,2 km · primer gran objetivo de maratón</small></span><span class="time">3h25</span></div>
           <div class="result reveal" data-race="honrubia"><span class="date">Olímpico</span><span class="race">Triatlón olímpico de Honrubia<small>Primer triatlón olímpico</small></span><span class="time">2h20:59</span></div>
@@ -506,6 +518,10 @@
             <button type="button" data-type="next" aria-pressed="true"><i style="border:2px dashed #fff"></i>Próximo reto</button>
           </div>
         </div>
+        <a href="caso-practico.html" class="case-cta reveal">
+          <span><b>¿Qué dicen los datos de mi entrenamiento?</b><small>Análisis de 282 sesiones: carga, eficiencia, predicción de la maratón y simulación del IRONMAN.</small></span>
+          <span class="arrow">Ver el caso práctico →</span>
+        </a>
 
         <h3 class="sub">Lo que viene</h3>
         <div class="road">
@@ -630,7 +646,7 @@
     // ---------- Mapa de carreras ----------
     // Para añadir una carrera: una entrada más aquí (y, si quieres, data-race="id" en su fila de resultados).
     const RACES = [
-      { id: 'toledo',   type: 'run',  name: 'Maratón de Toledo',            date: 'oct. 2026', time: '3h12',    note: 'Mejor marca en maratón · ~300 m de desnivel', lat: 39.8628, lng: -4.0273 },
+      { id: 'toledo',   type: 'run',  name: 'Maratón de Toledo',            date: '15 nov. 2026', time: '3h12',    note: 'Mejor marca en maratón · ~300 m de desnivel', lat: 39.8628, lng: -4.0273 },
       { id: 'gandia',   type: 'tri',  name: 'ICAN Gandia · Half Distance',  date: 'oct. 2026', time: '4h52:16', note: 'Debut en media distancia · media en 1h41:17',  lat: 38.9990, lng: -0.1580 },
       { id: 'elche',    type: 'run',  name: 'Maratón de Elche-Alicante',    date: 'nov. 2025', time: '3h25',    note: 'Primer gran objetivo de maratón',              lat: 38.2669, lng: -0.6983 },
       { id: 'honrubia', type: 'tri',  name: 'Triatlón olímpico de Honrubia', date: 'Olímpico', time: '2h20:59', note: 'Primer triatlón olímpico',                      lat: 39.6135, lng: -2.2797 },
