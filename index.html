@@ -238,6 +238,8 @@
     input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     textarea { min-height: 130px; resize: vertical; }
     .form-note { font-size: .82rem; color: var(--muted); }
+    .form-note.ok { color: #3fb950; } .form-note.err { color: #f85149; }
+    .hp { position: absolute; left: -9999px; }
 
     footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .88rem; }
     footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -622,12 +624,14 @@
 
         <form id="contactForm" class="reveal">
           <div><label for="name">Nombre</label><input id="name" name="name" required autocomplete="name"></div>
+          <div><label for="email">Tu email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
           <div><label for="subject">Asunto</label><input id="subject" name="subject" required></div>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div><label for="message">Mensaje</label><textarea id="message" name="message" required></textarea></div>
           <button type="submit" class="btn btn-primary" style="justify-self:start">Enviar mensaje
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p class="form-note">Se abrirá tu aplicación de correo con el mensaje listo para enviar.</p>
+          <p class="form-note" id="formNote" aria-live="polite">Te contesto al email que pongas.</p>
         </form>
       </div>
     </section>
@@ -698,7 +702,8 @@
     }
 
     // ---------- Configuración ----------
-    const CONTACT_EMAIL = 'espasa35@gmail.com';
+    // Clave de Web3Forms (se puede publicar: solo sirve para enviar a mi correo)
+    const FORM_KEY = 'c92ef59d-0fde-460a-9779-d872eb1a505d';
     // Próxima carrera para la cuenta atrás. Pon la fecha cuando tengas la inscripción,
     // p. ej. { name: 'Ironman 70.3 Valencia', date: '2027-04-18T08:00:00' }. Con date: null no se muestra.
     const NEXT_RACE = { name: 'IRONMAN Calella-Barcelona', date: '2027-10-03T00:00:00' };
@@ -740,12 +745,28 @@
       if (tick()) setInterval(tick, 30000);
     }
 
-    // Formulario: abre el cliente de correo con el mensaje preparado
-    document.getElementById('contactForm').addEventListener('submit', e => {
+    // Formulario: lo envía Web3Forms a mi correo
+    document.getElementById('contactForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const f = e.target;
-      const body = `${f.message.value}\n\n— ${f.name.value}`;
-      location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(f.subject.value)}&body=${encodeURIComponent(body)}`;
+      const f = e.target, note = document.getElementById('formNote'), b = f.querySelector('button');
+      if (f.botcheck.checked) return;
+      const say = (t, c) => { note.textContent = t; note.className = 'form-note ' + (c || ''); };
+      b.disabled = true; say('Enviando…');
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: FORM_KEY, from_name: 'Web joanespasa', subject: 'Web: ' + f.subject.value,
+            name: f.name.value, email: f.email.value, replyto: f.email.value, message: f.message.value
+          })
+        });
+        const j = await r.json();
+        if (!j.success) throw new Error(j.message);
+        f.reset(); say('¡Recibido! Te contesto en cuanto pueda.', 'ok');
+      } catch {
+        say('No se ha podido enviar. Prueba otra vez o escríbeme por LinkedIn.', 'err');
+      } finally { b.disabled = false; }
     });
 
     // Menú móvil
