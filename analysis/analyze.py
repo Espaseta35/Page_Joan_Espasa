@@ -287,6 +287,7 @@ def main(src, out):
     s = session_load(s, R, th["lthr"])
     P = pmc(s)
 
+    dayh = s.groupby(["day", "group"]).hours.sum().unstack(fill_value=0)
     week = s.groupby([pd.Grouper(key="day", freq="W-MON", label="left", closed="left"), "group"]).hours.sum().unstack(fill_value=0)
     zones = s.dropna(subset=["z1"]).groupby("group")[["z1", "z2", "z3"]].sum()
     zones = zones.div(zones.sum(axis=1), axis=0)
@@ -308,6 +309,7 @@ def main(src, out):
         "meta": {"from": s.day.min().strftime("%Y-%m-%d"), "to": s.day.max().strftime("%Y-%m-%d"),
                  "files": int(s_all.file.nunique()), "sessions_raw": int(len(s_all)), "duplicates": int(s_all.duplicate.sum()),
                  "sessions": int(len(s)), "hours": round(float(s.hours.sum()), 1),
+                 "records": int(sum(len(R[i]) for i in s.sid)),
                  "km": {g: round(float(v), 0) for g, v in (s.groupby("group").total_distance.sum() / 1000).items()},
                  "hours_by_group": {g: round(float(v), 1) for g, v in s.groupby("group").hours.sum().items()},
                  "imputed": int(s.imputed.sum()), "imputed_hours": round(float(s[s.imputed].hours.sum()), 1),
@@ -315,7 +317,8 @@ def main(src, out):
                  "garmin_from": s[s.source == "garmin"].day.min().strftime("%Y-%m-%d"), **th},
         "weekly": [{"week": d.strftime("%Y-%m-%d"), **{g: round(float(v.get(g, 0)), 2) for g in ["Natación", "Bici", "Carrera", "Otros"]}}
                    for d, v in week.iterrows()],
-        "pmc": [{"d": d.strftime("%Y-%m-%d"), "tss": round(float(v.tss)), "ctl": round(float(v.ctl), 1), "atl": round(float(v.atl), 1),
+        "pmc": [{"d": d.strftime("%Y-%m-%d"), "tss": round(float(v.tss)),
+                 "h": {g: round(float(x), 2) for g, x in (dayh.loc[d] if d in dayh.index else pd.Series(dtype=float)).items() if x > 0}, "ctl": round(float(v.ctl), 1), "atl": round(float(v.atl), 1),
                  "tsb": None if pd.isna(v.tsb) else round(float(v.tsb), 1), "acwr": None if pd.isna(v.acwr) else round(float(v.acwr), 2)}
                 for d, v in P.iterrows()],
         "zones": {g: [round(float(x), 3) for x in v] for g, v in zones.iterrows()},
