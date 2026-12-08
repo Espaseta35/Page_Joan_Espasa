@@ -614,7 +614,7 @@
     ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
     // ---------- TEMPORADA: calendario ----------
-    const RACES = { '2026-09-05': 'Triatlón olímpico', '2026-10-17': 'ICAN Gandia · media distancia', [mar.date]: 'Maratón de Toledo' };
+    const RACES = { '2026-09-05': 'Triatlón olímpico de Honrubia', '2026-10-17': 'ICAN Gandia · media distancia', [mar.date]: 'Maratón de Toledo' };
     const heatColor = v => v <= 0 ? C.surface2 : `rgba(231,102,36,${v < 55 ? .28 : v < 100 ? .5 : v < 145 ? .75 : 1})`;
     register('chHeat', (box, w) => {
       const first = new Date(P[0].d + 'T12:00:00'), off = (first.getDay() + 6) % 7;
@@ -692,10 +692,10 @@
     $('decNote').innerHTML = `Pasa de <strong>${nf(avgDec('2026-06-01', '2026-08-01'), 1)} %</strong> en junio-julio a <strong>${nf(avgDec('2026-10-01', '2026-12-01'), 1)} %</strong> en octubre-noviembre: aguanto mejor el ritmo al final de las tiradas largas.`;
 
     // ---------- 2. FRESCURA ----------
-    const RL = [{ d: '2026-09-05', label: 'Olímpico' }, { d: '2026-10-17', label: 'Gandia' }, { d: mar.date, label: 'Maratón' }];
+    const RL = [{ d: '2026-09-05', label: 'Honrubia' }, { d: '2026-10-17', label: 'Gandia' }, { d: mar.date, label: 'Maratón' }];
     const pIdx = d => P.findIndex(p => p.d === d);
     const monthTicks = P.map((p, i) => ({ x: i, d: p.d })).filter(p => p.d.endsWith('-01')).map(p => ({ x: p.x, label: mlab(p.d) }));
-    $('f2Text').innerHTML = `Entreno fuerte, acumulo cansancio y descanso justo antes de competir. En el olímpico, en Gandia y en la maratón llegué con la frescura en positivo: <strong>+${nf(D.races.sep.tsb, 0)}, +${nf(D.races.gandia.tsb, 0)} y +${nf(mar.tsb, 0)}</strong>.`;
+    $('f2Text').innerHTML = `Entreno fuerte, acumulo cansancio y descanso justo antes de competir. En el olímpico de Honrubia, en Gandia y en la maratón llegué con la frescura en positivo: <strong>+${nf(D.races.sep.tsb, 0)}, +${nf(D.races.gandia.tsb, 0)} y +${nf(mar.tsb, 0)}</strong>.`;
     const tsbV = P.map(p => p.tsb).filter(v => v != null);
     register('chTsb', (box, w) => {
       lines(box, w, { h: 240, series: [{ name: 'Frescura', color: C.swim, pts: P.map((p, i) => ({ x: i, y: p.tsb })) }],
