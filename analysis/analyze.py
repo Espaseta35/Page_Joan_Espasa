@@ -335,7 +335,18 @@ def main(src, out):
         "ironman": ironman_mc(gandia, mar["total"]),
     }
     Path(out).parent.mkdir(parents=True, exist_ok=True)
-    Path(out).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=float))
+    # JSON estricto: el navegador no acepta NaN/Infinity, así que pasan a null
+    def clean(o):
+        if isinstance(o, dict):
+            return {k: clean(v) for k, v in o.items()}
+        if isinstance(o, (list, tuple)):
+            return [clean(v) for v in o]
+        if isinstance(o, (float, np.floating)):
+            return float(o) if np.isfinite(o) else None
+        if isinstance(o, np.integer):
+            return int(o)
+        return o
+    Path(out).write_text(json.dumps(clean(data), ensure_ascii=False, separators=(",", ":"), allow_nan=False))
     print(json.dumps({k: data[k] for k in ["meta", "races", "ironman", "cs", "bike", "swim", "bests", "zones", "pace_at_hr"]},
                      ensure_ascii=False, indent=1, default=float)[:7000])
 
