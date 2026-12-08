@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>¿Qué dicen 7 meses de mis entrenamientos? · Joan Espasa</title>
-  <meta name="description" content="Caso práctico de ciencia de datos: 282 entrenamientos de triatlón analizados. Qué ha funcionado, qué no y cuántas opciones tengo de bajar de 11 horas en el IRONMAN Calella-Barcelona.">
-  <meta property="og:title" content="¿Qué dicen 7 meses de mis entrenamientos?">
-  <meta property="og:description" content="282 entrenamientos, 1,1 millones de segundos de datos y una simulación de 20.000 IRONMAN.">
+  <title>Mis entrenamientos de 2026, en datos · Joan Espasa</title>
+  <meta name="description" content="He analizado los 282 entrenamientos que hice entre mayo y diciembre de 2026: carga, eficiencia, la maratón de Toledo y una estimación para el IRONMAN de Calella.">
+  <meta property="og:title" content="Mis entrenamientos de 2026, en datos">
+  <meta property="og:description" content="Análisis de siete meses de entrenos de triatlón con los datos del Apple Watch y el Garmin.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ff5a1f'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'>JE</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,14 +42,16 @@
     header a.back:hover { color: var(--text); }
 
     /* ---------- Hero ---------- */
-    .hero { padding: 80px 0 24px; text-align: center; }
+    .hero { padding: 64px 0 8px; max-width: 760px; }
     .eyebrow { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); background: #ff5a1f1f; padding: 5px 12px; border-radius: 999px; margin-bottom: 22px; }
-    .hero h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); max-width: 13em; margin-inline: auto; }
+    .hero h1 { font-size: clamp(2rem, 4.6vw, 3rem); }
+    .byline { color: var(--muted); font-size: .9rem; margin-top: 14px; }
     .hero h1 em { font-style: normal; color: var(--accent); }
-    .hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 34em; margin: 22px auto 0; }
-    .counters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
-    .counter { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 18px; }
-    .counter b { font-family: var(--display); font-size: clamp(2rem, 4.5vw, 3rem); display: block; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .hero p.lead { color: #c4c8d0; font-size: 1.08rem; margin-top: 24px; }
+    .hero p.lead + p.lead { margin-top: 14px; }
+    .counters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+    .counter { border-top: 2px solid var(--line); padding: 16px 0 0; }
+    .counter b { font-family: var(--display); font-size: clamp(1.8rem, 3.6vw, 2.4rem); display: block; font-variant-numeric: tabular-nums; line-height: 1.1; }
     .counter span { color: var(--muted); font-size: .9rem; }
     .split { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; text-align: left; }
     .split h3 { font-size: .95rem; margin-bottom: 14px; }
@@ -60,9 +62,12 @@
     .split-legend b { color: var(--text); font-weight: 600; }
 
     /* ---------- Secciones ---------- */
-    section { padding: 96px 0 0; }
+    section { padding: 80px 0 0; }
     .kicker { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 10px; }
-    section > h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); max-width: 18em; }
+    section > h2 { font-size: clamp(1.5rem, 3vw, 2rem); max-width: 22em; }
+    .prose { max-width: 720px; color: #c4c8d0; font-size: 1.04rem; }
+    .prose p + p { margin-top: 14px; }
+    .prose p:first-child { margin-top: 16px; }
     .lede { color: var(--muted); font-size: 1.07rem; max-width: 40em; margin-top: 14px; }
 
     /* Cómo lo he hecho */
@@ -90,7 +95,7 @@
 
     /* Descubrimientos */
     .finding { margin-top: 40px; display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: start; }
-    .finding .tag { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .finding .tag { display: none; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
     .finding .tag i { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: var(--accent); color: #fff; font-style: normal; font-family: var(--display); }
     .finding .big { font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 5vw, 3.8rem); line-height: 1; color: var(--accent-text); margin: 18px 0 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .finding h3 { font-size: 1.5rem; }
@@ -157,15 +162,14 @@
     /* Curiosidades y plan */
     .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
     .fact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-    .fact .ico-wrap { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; color: #fff; }
+    .fact .ico-wrap { display: none; }
     .fact b { font-family: var(--display); font-size: 1.9rem; display: block; line-height: 1.1; }
     .fact b small { font-size: 1rem; color: var(--muted); font-weight: 500; }
     .fact span { color: var(--muted); font-size: .88rem; display: block; margin-top: 6px; }
-    .plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; counter-reset: p; }
-    .plan li { list-style: none; background: linear-gradient(160deg, #ff5a1f1c, transparent 60%), var(--surface); border: 1px solid #ff5a1f40; border-radius: var(--radius); padding: 24px; }
-    .plan li::before { counter-increment: p; content: counter(p); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #fff; font-family: var(--display); font-weight: 700; margin-bottom: 14px; }
-    .plan b { display: block; font-family: var(--display); font-size: 1.15rem; margin-bottom: 6px; }
-    .plan span { color: var(--muted); font-size: .92rem; }
+    .plan { margin-top: 18px; max-width: 720px; padding-left: 20px; color: #c4c8d0; }
+    .plan li + li { margin-top: 10px; }
+    .plan li::marker { color: var(--accent); font-weight: 700; }
+    .plan b { color: var(--text); }
 
     #tip { position: fixed; z-index: 50; pointer-events: none; background: #0b0d11; border: 1px solid #3a3f4b; border-radius: 10px; padding: 9px 12px; font-size: .8rem; min-width: 130px; box-shadow: 0 10px 30px #0009; opacity: 0; transition: opacity .1s; }
     #tip.on { opacity: 1; }
@@ -220,16 +224,17 @@
   <main class="wrap">
     <!-- HERO -->
     <div class="hero">
-      <span class="eyebrow">Caso práctico · Datos + deporte</span>
-      <h1>¿Qué dicen 7 meses de mis <em>entrenamientos</em>?</h1>
-      <p class="lead">Cogí todo lo que mis relojes han grabado desde mayo, cada latido y cada kilómetro, y lo analicé como un proyecto de datos del trabajo. Esto es lo que descubrí.</p>
+      <h1>Mis entrenamientos de 2026, en datos</h1>
+      <p class="byline">Joan Espasa · diciembre de 2026</p>
+      <p class="lead">A principios de diciembre exporté de TrainingPeaks todo lo que tenía desde mayo: 279 archivos entre el Apple Watch y el Garmin. Quería comprobar con números si estaba mejorando o era solo una sensación, y de paso hacer cuentas para Calella.</p>
+      <p class="lead">Lo he trabajado igual que un análisis del trabajo, pero aquí cuento sobre todo lo que ha salido. Si te interesa el detalle de cada cálculo, está en los desplegables y el código está en <a href="https://github.com/Espaseta35/Page_Joan_Espasa/tree/main/analysis" target="_blank" rel="noopener">GitHub</a>.</p>
       <div class="counters reveal">
         <div class="counter"><b data-count="sessions">0</b><span>entrenamientos</span></div>
         <div class="counter"><b data-count="hours" data-suffix=" h">0</b><span>de deporte</span></div>
-        <div class="counter"><b data-count="records" data-scale="1e-6" data-dec="1" data-suffix=" M">0</b><span>segundos de datos analizados</span></div>
+        <div class="counter"><b data-count="records" data-scale="1e-6" data-dec="1" data-suffix=" M">0</b><span>segundos de datos</span></div>
       </div>
       <div class="split reveal">
-        <h3>¿En qué se fue el tiempo?</h3>
+        <h3>Reparto de horas por deporte</h3>
         <div class="split-bar" id="splitBar"></div>
         <div class="split-legend" id="splitLegend"></div>
       </div>
@@ -237,25 +242,21 @@
 
     <!-- CÓMO -->
     <section id="como">
-      <div class="kicker">Cómo lo he hecho</div>
-      <h2>Del reloj a esta página en cuatro pasos</h2>
-      <div class="flow">
-        <div class="fstep reveal"><div class="icon"><svg class="ico"><use href="#i-watch"/></svg></div><h3>Registrar</h3><p>El Apple Watch y el Garmin graban pulso, ritmo y potencia cada segundo.</p><div class="num" id="nFiles"></div></div>
-        <div class="fstep reveal"><div class="icon"><svg class="ico"><use href="#i-clean"/></svg></div><h3>Limpiar</h3><p>Junto los dos relojes, quito duplicados y lecturas imposibles, y borro el GPS.</p><div class="num" id="nClean"></div></div>
-        <div class="fstep reveal"><div class="icon"><svg class="ico"><use href="#i-model"/></svg></div><h3>Analizar</h3><p>Modelos de carga, de eficiencia y una simulación de miles de IRONMAN.</p><div class="num">20.000<small>carreras simuladas</small></div></div>
-        <div class="fstep reveal"><div class="icon"><svg class="ico"><use href="#i-web"/></svg></div><h3>Contar</h3><p>Solo resúmenes, nada en bruto, convertidos en los gráficos que ves aquí.</p><div class="num">0<small>coordenadas publicadas</small></div></div>
+      <h2>Primero, limpiar los datos</h2>
+      <div class="prose">
+        <p>Los datos venían más sucios de lo que esperaba. El Apple Watch guarda el pulso más o menos cada cinco segundos y el Garmin cada segundo, el export de TrainingPeaks repetía los archivos de los triatlones (uno por cada tramo) y había algún entreno grabado dos veces, una por reloj.</p>
+        <p>Así que antes de nada pasé todo a una misma escala de un dato por segundo, quité duplicados y lecturas imposibles (había un pico de 210 pulsaciones que no es real) y borré el GPS al leer los archivos. Para este análisis no hace falta y prefiero no publicar por dónde entreno.</p>
       </div>
       <details class="how">
-        <summary>Detalles técnicos: problemas que encontré en los datos y cómo los resolví</summary>
+        <summary>Ver la lista de problemas y cómo los resolví</summary>
         <div class="body"><div class="scroll"><table id="quality"></table></div></div>
       </details>
     </section>
 
     <!-- TEMPORADA -->
     <section id="temporada">
-      <div class="kicker">La temporada en un vistazo</div>
-      <h2>Cada cuadrado es un día de entrenamiento</h2>
-      <p class="lede">Cuanto más intenso el color, más dura fue la sesión. Los recuadros blancos son los días de carrera. Pasa el ratón por encima para ver qué hice ese día.</p>
+      <h2>La temporada, día a día</h2>
+      <p class="lede">Cada cuadrado es un día: cuanto más naranja, más carga. Los marcados en blanco son Honrubia, Gandia y Toledo. Si pasas el ratón por encima ves qué hice ese día.</p>
       <div class="card reveal">
         <div class="chart" id="chHeat"></div>
         <div class="heat-legend" id="heatLegend"></div>
@@ -272,35 +273,34 @@
 
     <!-- DESCUBRIMIENTOS -->
     <section id="descubrimientos">
-      <div class="kicker">Lo que he descubierto</div>
-      <h2>Cinco cosas que no sabía de mí mismo</h2>
+      <h2>Lo que he sacado en claro</h2>
 
       <!-- 1 -->
       <div class="finding">
         <div class="left reveal">
           <span class="tag"><i>1</i>Eficiencia</span>
           <div class="big" id="f1Big"></div>
-          <h3>Corro más rápido con el mismo esfuerzo</h3>
+          <h3>Voy más rápido al mismo pulso</h3>
           <p id="f1Text"></p>
         </div>
         <div>
           <div class="visual reveal" id="raceVisual">
-            <h4>Lo que recorro en 30 minutos con el corazón a 165 pulsaciones</h4>
-            <p class="sub">Mismo esfuerzo, distinta distancia.</p>
+            <h4>Distancia en 30 minutos a 165 pulsaciones</h4>
+            <p class="sub">Calculado con el ritmo medio de cada mes a ese pulso.</p>
             <div id="lanes"></div>
             <p class="gap-note" id="gapNote"></p>
           </div>
           <div class="visual reveal">
-            <h4>Mes a mes</h4>
-            <p class="sub">Minutos por km a 165 pulsaciones · cuanto más arriba, más rápido</p>
+            <h4>Ritmo a 165 pulsaciones, por mes</h4>
+            <p class="sub">min/km · arriba es más rápido · la banda es el margen de error</p>
             <div class="chart" id="chPace"></div>
           </div>
           <details class="how">
-            <summary>Cómo lo he calculado</summary>
+            <summary>Cómo está calculado</summary>
             <div class="body">
               <p>Divido cada carrera en bloques de 1 minuto (sin los 10 primeros, en los que el pulso aún sube) y ajusto cada mes una regresión lineal velocidad ~ pulso. La banda del gráfico es el intervalo de confianza del 90 %, calculado con 300 remuestreos bootstrap.</p>
               <p id="deviceNote"></p>
-              <h5>¿Aguanto mejor las tiradas largas?</h5>
+              <h5>Tiradas largas</h5>
               <p>El desacople cardiaco mide cuánto empeora la relación ritmo/pulso de la primera a la segunda mitad de una tirada de más de una hora. Por debajo del 5 % se considera buena base aeróbica.</p>
               <div class="chart" id="chDec"></div>
               <p id="decNote"></p>
@@ -314,17 +314,17 @@
         <div class="left reveal">
           <span class="tag"><i>2</i>Planificación</span>
           <div class="big">3 de 3</div>
-          <h3>Llegué fresco a todas mis carreras</h3>
+          <h3>He llegado descansado a las tres carreras</h3>
           <p id="f2Text"></p>
         </div>
         <div>
           <div class="visual reveal">
-            <h4>¿Cansado o fresco?</h4>
-            <p class="sub">Por encima de la línea, descansado. Por debajo, acumulando cansancio (lo normal cuando entrenas fuerte).</p>
+            <h4>Frescura a lo largo de la temporada</h4>
+            <p class="sub">Por encima de cero, descansado. Por debajo, cargado.</p>
             <div class="chart" id="chTsb"></div>
           </div>
           <details class="how">
-            <summary>Cómo lo he calculado</summary>
+            <summary>Cómo está calculado</summary>
             <div class="body">
               <p>Cada sesión se convierte en una "carga" según cuánto tiempo pasé y a qué pulso (hrTSS: 100 puntos equivalen a 1 hora a ritmo de umbral). Con esa serie diaria aplico el modelo de impulso-respuesta de Banister: la <strong>forma</strong> es la media de las últimas 6 semanas y la <strong>fatiga</strong>, la de la última semana. La frescura es la diferencia entre las dos.</p>
               <div class="legend" style="margin-top:14px"><span><i class="ln" style="background:var(--bike)"></i>Forma</span><span><i class="ln" style="background:var(--run)"></i>Fatiga</span></div>
@@ -340,18 +340,18 @@
         <div class="left reveal">
           <span class="tag"><i>3</i>Intensidad</span>
           <div class="big" id="f3Big"></div>
-          <h3>Pero corro demasiado en "zona media"</h3>
+          <h3>Corro demasiado en tierra de nadie</h3>
           <p id="f3Text"></p>
         </div>
         <div>
           <div class="visual reveal">
-            <h4>Cómo reparto la intensidad cuando corro</h4>
-            <p class="sub">% del tiempo en cada zona de pulso</p>
+            <h4>Tiempo corriendo en cada zona de pulso</h4>
+            <p class="sub">Comparado con el reparto que suele recomendarse</p>
             <div class="legend"><span><i style="background:var(--z1)"></i>Suave</span><span><i style="background:var(--z2)"></i>Zona media</span><span><i style="background:var(--z3)"></i>Intenso</span></div>
             <div id="cmpZones"></div>
           </div>
           <details class="how">
-            <summary>Cómo lo he calculado</summary>
+            <summary>Cómo está calculado</summary>
             <div class="body">
               <p id="zoneHow"></p>
               <div class="chart" id="chZones" style="margin-top:12px"></div>
@@ -365,22 +365,22 @@
         <div class="left reveal">
           <span class="tag"><i>4</i>Maratón</span>
           <div class="big" id="f4Big"></div>
-          <h3>Mi maratón superó todas las predicciones</h3>
+          <h3>Toledo salió mejor de lo que decían los números</h3>
           <p id="f4Text"></p>
         </div>
         <div>
           <div class="visual reveal">
-            <h4>Predicción frente a realidad</h4>
-            <p class="sub">Tres modelos alimentados solo con datos de antes de la carrera</p>
+            <h4>Predicciones con los datos de antes de la carrera</h4>
+            <p class="sub">La línea naranja es el tiempo real</p>
             <div class="chart" id="chPred"></div>
           </div>
           <div class="visual reveal">
-            <h4>Así fue, kilómetro a kilómetro</h4>
-            <p class="sub">Minutos por km · cuanto más arriba, más rápido · la línea es el ritmo medio</p>
+            <h4>Ritmo por kilómetro</h4>
+            <p class="sub">min/km · arriba es más rápido · la línea gris es el ritmo medio</p>
             <div class="chart" id="chSplits"></div>
           </div>
           <details class="how">
-            <summary>Cómo lo he calculado</summary>
+            <summary>Cómo está calculado</summary>
             <div class="body">
               <div class="scroll"><table id="tbBacktest"></table></div>
               <p id="btNote" style="margin-top:12px"></p>
@@ -395,7 +395,7 @@
       <div class="finding">
         <div class="left reveal">
           <span class="tag"><i>5</i>IRONMAN Calella</span>
-          <h3 style="margin-top:18px">¿Bajaré de 11 horas?</h3>
+          <h3 style="margin-top:18px">Calella: rozando las 11 horas</h3>
           <p id="f5Text"></p>
         </div>
         <div>
@@ -403,23 +403,23 @@
             <div class="gauge-wrap">
               <div class="chart" id="chGauge"></div>
               <div>
-                <h4>Mi IRONMAN si fuera hoy</h4>
+                <h4>Si la carrera fuera hoy</h4>
                 <p class="sub">Tiempo más probable de cada parte</p>
                 <div class="strip-wrap"><div class="strip" id="strip"></div><div class="strip-marker" id="stripMarker"><span>meta: 11 h</span></div></div>
               </div>
             </div>
           </div>
           <div class="visual reveal">
-            <h4>20.000 IRONMAN simulados</h4>
-            <p class="sub">En naranja, las que acaban por debajo de 11 horas</p>
+            <h4>Resultado de 20.000 simulaciones</h4>
+            <p class="sub">En naranja, las que bajan de 11 horas</p>
             <div class="chart" id="chMc"></div>
           </div>
           <details class="how">
-            <summary>Cómo lo he calculado</summary>
+            <summary>Cómo está calculado</summary>
             <div class="body">
-              <p>Una simulación Monte Carlo: parto de mis tiempos reales (la media distancia de Gandia y la maratón), aplico rangos de incertidumbre para lo que todavía no he hecho y repito la carrera 20.000 veces.</p>
+              <p>Es una simulación Monte Carlo. Parto de los tiempos reales de Gandia y de Toledo, aplico un margen a lo que todavía no he hecho nunca (doblar la distancia, correr una maratón entera después de 180 km de bici) y repito la carrera 20.000 veces.</p>
               <div class="scroll" style="margin-top:12px"><table id="tbAssump"></table></div>
-              <h5>¿Qué parte decide el resultado?</h5>
+              <h5>Qué parte pesa más en el resultado</h5>
               <p>% de la incertidumbre del tiempo final que explica cada segmento:</p>
               <div class="chart" id="chVar" style="margin-top:10px"></div>
               <div class="scroll" style="margin-top:12px"><table id="tbMc"></table></div>
@@ -431,26 +431,24 @@
 
     <!-- CURIOSIDADES -->
     <section id="curiosidades">
-      <div class="kicker">Otros datos curiosos</div>
-      <h2>Mis mejores momentos, según los datos</h2>
+      <h2>Algunos números sueltos</h2>
       <div class="facts" id="facts"></div>
     </section>
 
     <!-- PLAN -->
     <section id="plan">
-      <div class="kicker">Y ahora, ¿qué?</div>
-      <h2>Tres cambios para el camino a Calella</h2>
+      <h2>Qué me llevo para Calella</h2>
       <ol class="plan">
-        <li class="reveal"><b>Más rodaje suave de verdad</b><span>Bajar el tiempo en zona media y acercarme al reparto 80/20: más kilómetros fáciles y pocos días intensos, pero intensos de verdad.</span></li>
-        <li class="reveal"><b>Correr cansado</b><span>La carrera a pie decide el IRONMAN. Entrenamientos encadenados de bici y carrera para que la maratón no se me caiga.</span></li>
-        <li class="reveal"><b>Repetir la puesta a punto</b><span>Llegar fresco me ha funcionado en las tres carreras. Mismo patrón de descanso las dos semanas antes de Calella.</span></li>
+        <li><b>Rodar suave cuando toca suave.</b> Bajar el tiempo en zona media y que los días de calidad sean de calidad de verdad.</li>
+        <li><b>Más bici y carrera encadenadas.</b> La maratón es lo que más pesa en el resultado y es lo que menos he practicado en fatiga.</li>
+        <li><b>Repetir la descarga.</b> En las tres carreras llegué fresco y salieron bien; la idea es hacer lo mismo las dos semanas antes.</li>
       </ol>
       <details class="how" style="margin-top:32px">
-        <summary>Para los curiosos: limitaciones del análisis y código</summary>
+        <summary>Pegas del análisis y código</summary>
         <div class="body">
           <p><strong>Pulso en el agua.</strong> El pulso de muñeca nadando es poco fiable, así que la carga de natación probablemente está infravalorada.</p>
           <p><strong>Un solo umbral.</strong> El umbral de pulso se estima corriendo; en bici suele ser 5–10 pulsaciones más bajo.</p>
-          <p><strong>Poca historia.</strong> Son siete meses: la forma arranca con una estimación inicial y aún no hay ninguna carrera tan larga como un IRONMAN de referencia.</p>
+          <p><strong>Poca historia.</strong> Son siete meses, así que la curva de forma arranca con una estimación y no tengo ninguna carrera tan larga como un IRONMAN con la que comparar.</p>
           <p><strong>Siguientes pasos.</strong> Ajustar el modelo de forma y fatiga a mis propios datos, añadir temperatura, desnivel y sueño, y actualizar esta página automáticamente con cada export.</p>
           <p>El código está en <a href="https://github.com/Espaseta35/Page_Joan_Espasa/tree/main/analysis" target="_blank" rel="noopener">GitHub</a>: <code>ingest.py</code> convierte los archivos del reloj en tablas limpias y <code>analyze.py</code> calcula los modelos y genera los datos de esta página. Los datos en bruto no se publican.</p>
         </div>
@@ -602,15 +600,13 @@
     $('splitLegend').innerHTML = SPORTS.map(([n, c]) => `<span><i style="background:${c}"></i>${n === 'Otros' ? 'Otros (tenis, pádel, caminar)' : n} · <b>${nf(HB[n], 0)} h</b>${M.km[n] && n !== 'Otros' ? ` · ${nf(M.km[n])} km` : ''}</span>`).join('');
 
     // ---------- CÓMO ----------
-    $('nFiles').innerHTML = `${nf(M.files)}<small>archivos de reloj</small>`;
-    $('nClean').innerHTML = `${nf(M.records / 1e6, 1)} M<small>segundos limpios</small>`;
     $('quality').innerHTML = '<tr><th>Problema</th><th>Magnitud</th><th>Decisión</th></tr>' + [
       ['El export repite los archivos de triatlón', `${M.sessions_raw} sesiones en ${M.files} archivos únicos`, 'Leer cada archivo una sola vez'],
       ['Mismo entrenamiento en Apple Health y Garmin', `${M.duplicates} duplicado`, 'Si se solapan más del 50 %, quedarse con el que tiene más señales'],
       ['El Apple Watch mide el pulso cada ~5 s', '~20 % de segundos con dato', 'Rejilla común de 1 Hz e interpolar huecos ≤10 s'],
       ['Sesiones sin pulso (rodillo, piscina)', `${M.imputed} sesiones · ${nf(M.imputed_hours, 1)} h`, 'Estimar su carga con la mediana de su deporte'],
       ['Picos de pulso imposibles', `máximo bruto ${M.hrmax_raw} lpm`, `Estimadores robustos: FC máx. ${M.hrmax}, umbral ${M.lthr}`],
-      [`Cambio de reloj (Garmin desde ${dlab(M.garmin_from)})`, 'posible sesgo de medida', 'Comparar ambos relojes en el mismo mes (descubrimiento 1)'],
+      [`Cambio de reloj (Garmin desde ${dlab(M.garmin_from)})`, 'posible sesgo de medida', 'Comparar los dos relojes en el mismo mes (ver el punto del ritmo)'],
       ['Coordenadas GPS', 'en todos los archivos', 'Borradas al leer: nunca llegan al análisis'],
     ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
@@ -646,9 +642,9 @@
     const avgW = wTot.reduce((a, b) => a + b, 0) / wTot.length, maxW = Math.max(...wTot), maxWi = wTot.indexOf(maxW);
     const rest = P.filter(p => p.tss === 0).length;
     $('minis').innerHTML = [
-      [hm(avgW), 'de media a la semana'],
-      [hm(maxW), `la semana más dura (la del ${dlab(W[maxWi].week)})`],
-      [nf(rest), `días de descanso total de ${nf(P.length)}`],
+      [hm(avgW), 'a la semana de media'],
+      [hm(maxW), `la semana más cargada, la del ${dlab(W[maxWi].week)}`],
+      [nf(rest), `días sin entrenar de ${nf(P.length)}`],
     ].map(([b, s]) => `<div class="mini"><b>${b}</b><span>${s}</span></div>`).join('');
     $('lgSport').innerHTML = SPORTS.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
     register('chWeekly', (box, w) => stacked(box, w, {
@@ -658,14 +654,14 @@
     // ---------- 1. EFICIENCIA ----------
     const kmA = 30 / firstP.pace, kmB = 30 / lastP.pace;
     $('f1Big').textContent = `−${Math.round((firstP.pace - lastP.pace) * 60)} s/km`;
-    $('f1Text').innerHTML = `Con el corazón a las mismas pulsaciones, en ${MESL[+firstP.month.slice(5) - 1]} iba a <strong>${pace(firstP.pace)} min/km</strong> y en ${MESL[+lastP.month.slice(5) - 1]} a <strong>${pace(lastP.pace)}</strong>. El motor es más eficiente: el mismo esfuerzo me lleva más lejos.`;
+    $('f1Text').innerHTML = `Es la mejora más clara de todo el análisis. A 165 pulsaciones, en mayo iba a <strong>${pace(firstP.pace)} el kilómetro</strong> y en noviembre a <strong>${pace(lastP.pace)}</strong>. Con el mismo esfuerzo, en media hora ahora hago un kilómetro más.`;
     const maxKm = Math.ceil(kmB + .3);
     $('lanes').innerHTML = [[firstP, kmA, '#5d6270'], [lastP, kmB, C.run]].map(([p, km, c]) => `
       <div class="lane"><div class="lab"><span>${MESL[+p.month.slice(5) - 1][0].toUpperCase() + MESL[+p.month.slice(5) - 1].slice(1)}</span><b>${nf(km, 1)} km</b></div>
         <div class="track"><div class="ticks">${Array.from({ length: maxKm }, (_, i) => `<span>${i + 1}</span>`).join('')}</div>
           <div class="fill" data-to="${km / maxKm * 100}" style="background:${c}33"></div>
           <div class="runner" data-to="${km / maxKm * 100}" style="background:${c}">${icon('run')}</div></div></div>`).join('');
-    $('gapNote').innerHTML = `<b>+${nf(kmB - kmA, 1)} km</b> en media hora, con el mismo esfuerzo`;
+    $('gapNote').innerHTML = `<b>+${nf(kmB - kmA, 1)} km</b> en 30 minutos`;
     const paceMin = Math.min(...PH.map(p => p.lo)), paceMax = Math.max(...PH.map(p => p.hi));
     register('chPace', (box, w) => lines(box, w, { h: 230,
       series: [{ name: 'Ritmo a 165 lpm', color: C.run, pts: PH.map((p, i) => ({ x: i, y: p.pace })) }],
@@ -673,7 +669,7 @@
       yMin: paceMin - .05, yMax: paceMax + .05, yFmt: pace, tipFmt: (v, i) => `${pace(v)} /km (${pace(PH[i].lo)}–${pace(PH[i].hi)})`,
       xTicks: PH.map((p, i) => ({ x: i, label: mlab(p.month) })), tipTitle: i => MESL[+PH[i].month.slice(5) - 1] }));
     const dc = D.pace_at_hr.device_check;
-    $('deviceNote').innerHTML = `<strong>¿Y si es el reloj nuevo?</strong> En ${MESL[+dc.month.slice(5) - 1]} usé los dos relojes. Calculado por separado, el Apple Watch da ${pace(dc.apple_health)} y el Garmin ${pace(dc.garmin)} min/km: ${Math.round(Math.abs(dc.apple_health - dc.garmin) * 60)} s de diferencia, nada comparado con la mejora. Y la mejora ya se veía antes de estrenar el Garmin.`;
+    $('deviceNote').innerHTML = `Podía ser cosa del reloj, porque en septiembre empecé con el Garmin. Pero en ${MESL[+dc.month.slice(5) - 1]} usé los dos y, calculado por separado, salen ${pace(dc.apple_health)} con el Apple Watch y ${pace(dc.garmin)} con el Garmin. La diferencia es mínima y la mejora ya se veía en verano, antes del cambio.`;
     const DEC = D.decoupling.filter(d => d.date !== mar.date);
     register('chDec', (box, w) => {
       const m = { t: 14, r: 20, b: 26, l: 44 }, { g, iw, ih } = frame(box, w, 200, m);
@@ -690,46 +686,46 @@
         hit.addEventListener('mouseleave', hideTip); });
     });
     const avgDec = (a, b) => { const v = DEC.filter(d => d.date >= a && d.date < b).map(d => d.dec); return v.reduce((x, y) => x + y, 0) / v.length; };
-    $('decNote').innerHTML = `Pasa de <strong>${nf(avgDec('2026-06-01', '2026-08-01'), 1)} %</strong> en junio-julio a <strong>${nf(avgDec('2026-10-01', '2026-12-01'), 1)} %</strong> en octubre-noviembre: aguanto mejor el ritmo al final de las tiradas largas.`;
+    $('decNote').innerHTML = `En junio y julio perdía de media un ${nf(avgDec('2026-06-01', '2026-08-01'), 1)} % en la segunda mitad; en octubre y noviembre, un ${nf(avgDec('2026-10-01', '2026-12-01'), 1)} %. Aguanto bastante mejor el final de las tiradas largas.`;
 
     // ---------- 2. FRESCURA ----------
     const RL = [{ d: '2026-09-05', label: 'Honrubia' }, { d: '2026-10-17', label: 'Gandia' }, { d: mar.date, label: 'Maratón' }];
     const pIdx = d => P.findIndex(p => p.d === d);
     const monthTicks = P.map((p, i) => ({ x: i, d: p.d })).filter(p => p.d.endsWith('-01')).map(p => ({ x: p.x, label: mlab(p.d) }));
-    $('f2Text').innerHTML = `Entreno fuerte, acumulo cansancio y descanso justo antes de competir. En el olímpico de Honrubia, en Gandia y en la maratón llegué con la frescura en positivo: <strong>+${nf(D.races.sep.tsb, 0)}, +${nf(D.races.gandia.tsb, 0)} y +${nf(mar.tsb, 0)}</strong>.`;
+    $('f2Text').innerHTML = `Las semanas de descarga han funcionado. Antes de Honrubia, Gandia y Toledo la frescura estaba en positivo (<strong>+${nf(D.races.sep.tsb, 0)}, +${nf(D.races.gandia.tsb, 0)} y +${nf(mar.tsb, 0)}</strong>), y entre medias he podido cargar sin pasarme.`;
     const tsbV = P.map(p => p.tsb).filter(v => v != null);
     register('chTsb', (box, w) => {
       lines(box, w, { h: 240, series: [{ name: 'Frescura', color: C.swim, pts: P.map((p, i) => ({ x: i, y: p.tsb })) }],
         yMin: Math.min(...tsbV), yMax: Math.max(...tsbV), yFmt: v => (v > 0 ? '+' : '') + nf(v), tipFmt: v => (v > 0 ? '+' : '') + nf(v, 1), xTicks: monthTicks, zero: true,
         tipTitle: i => dlab(P[i].d), markers: RL.map(r => ({ x: pIdx(r.d), label: r.label })) });
       const g = box.querySelector('svg > g'), ih = 240 - 14 - 26;
-      el('text', { x: 6, y: 26, style: `fill:${C.swim};font-weight:600` }, g).textContent = '↑ fresco';
-      el('text', { x: 6, y: ih - 8, style: `fill:${C.run};font-weight:600` }, g).textContent = '↓ cansado';
+      el('text', { x: 6, y: 26, style: `fill:${C.swim};font-weight:600` }, g).textContent = 'descansado';
+      el('text', { x: 6, y: ih - 8, style: `fill:${C.run};font-weight:600` }, g).textContent = 'cargado';
     });
     const ctlMax = Math.max(...P.map(p => Math.max(p.ctl, p.atl)));
     register('chPmc', (box, w) => lines(box, w, { h: 220,
       series: [{ name: 'Forma', color: C.bike, pts: P.map((p, i) => ({ x: i, y: p.ctl })) }, { name: 'Fatiga', color: C.run, pts: P.map((p, i) => ({ x: i, y: p.atl })) }],
       yMin: 0, yMax: ctlMax * 1.05, yFmt: v => nf(v), tipFmt: v => nf(v, 1), xTicks: monthTicks, tipTitle: i => dlab(P[i].d), markers: RL.map(r => ({ x: pIdx(r.d), label: '' })) }));
     const acwrMax = Math.max(...P.map(p => p.acwr || 0));
-    $('acwrNote').innerHTML = `Además, la carga de la última semana nunca superó 1,5 veces la del último mes (máximo ${nf(acwrMax, 2)}). Ese ratio, el ACWR, es el umbral que se asocia a más riesgo de lesión: la progresión ha sido controlada.`;
+    $('acwrNote').innerHTML = `También he mirado el ACWR, que compara la carga de la última semana con la del último mes. Por encima de 1,5 se asocia a más riesgo de lesión y mi máximo ha sido ${nf(acwrMax, 2)}.`;
 
     // ---------- 3. ZONAS ----------
     const zr = D.zones['Carrera'];
     $('f3Big').textContent = `${nf(zr[1] * 100, 0)} %`;
-    $('f3Text').innerHTML = `Los mejores fondistas entrenan casi todo muy suave y unos pocos días muy fuerte, con poco tiempo "a medias". Yo hago lo contrario: más de la mitad del tiempo corriendo estoy en esa zona media, que cansa sin llegar a ser un entrenamiento de calidad.`;
+    $('f3Text').innerHTML = `Más de la mitad del tiempo que corro estoy entre ${Math.round(.89 * M.lthr)} y ${M.lthr} pulsaciones: ni rodaje suave ni series. Cansa bastante para lo que aporta. Lo que suele recomendarse es casi lo contrario, la mayor parte suave y lo intenso, intenso de verdad.`;
     const ZC = [C.z1, C.z2, C.z3], ZN = ['Suave', 'Zona media', 'Intenso'];
-    $('cmpZones').innerHTML = [['Lo recomendado (modelo polarizado)', [.8, .05, .15]], ['Lo que hago yo', zr]].map(([lab, z]) => `
+    $('cmpZones').innerHTML = [['Reparto polarizado (referencia)', [.8, .05, .15]], ['El mío', zr]].map(([lab, z]) => `
       <div class="cmp"><div class="lab"><span>${lab}</span></div><div class="bar">${z.map((v, i) => `<div style="flex:${v};background:${ZC[i]};color:${i === 2 ? '#0f1115' : '#fff'}" title="${ZN[i]}: ${nf(v * 100, 0)} %">${v > .09 ? nf(v * 100, 0) + ' %' : ''}</div>`).join('')}</div></div>`).join('');
-    $('zoneHow').innerHTML = `Estimo mi pulso de umbral en <strong>${M.lthr} lpm</strong> (la mediana de mis 5 mejores medias de 30 minutos) y reparto cada segundo en tres zonas: suave (< ${Math.round(.89 * M.lthr)} lpm), media (${Math.round(.89 * M.lthr)}–${M.lthr}) e intensa (> ${M.lthr}). El reparto de referencia 80/5/15 es el modelo polarizado de Seiler. Mes a mes, la zona media domina sobre todo al empezar y en el bloque de maratón:`;
+    $('zoneHow').innerHTML = `Tomo como pulso de umbral <strong>${M.lthr} lpm</strong>, la mediana de mis cinco mejores medias de 30 minutos, y divido cada segundo en tres zonas: suave (por debajo de ${Math.round(.89 * M.lthr)}), media (${Math.round(.89 * M.lthr)}–${M.lthr}) e intensa (por encima de ${M.lthr}). La referencia 80/5/15 es el modelo polarizado de Seiler. Por meses, la zona media pesa más en mayo y en el bloque de maratón:`;
     register('chZones', (box, w) => stacked(box, w, { h: 200, norm: true,
       rows: D.zones_month.filter(r => r.n >= 4).map(r => ({ label: mlab(r.month), values: r.z })),
       series: [['Suave', C.z1], ['Zona media', C.z2], ['Intenso', C.z3]], yFmt: v => nf(v * 100) + ' %', valFmt: v => nf(v * 100, 0) + ' %' }));
 
     // ---------- 4. MARATÓN ----------
     $('f4Big').textContent = hms(mar.total, false).replace(/^(\d+h\d+)$/, '$1');
-    $('f4Text').innerHTML = `Le pedí a tres modelos que predijeran mi maratón usando solo lo que había entrenado antes. Todos se quedaron cortos: el mejor marcaba <strong>${hms(bt.pred_hr, false)}</strong> e hice <strong>${hms(mar.total)}</strong>. Fui muy regular hasta el km 39; ahí llegó el muro.`;
+    $('f4Text').innerHTML = `He probado tres formas de predecir el tiempo usando solo lo que había hecho antes de la carrera. La que más se acercó daba <strong>${hms(bt.pred_hr, false)}</strong> y acabé en <strong>${hms(mar.total)}</strong>. Fui muy regular hasta el 39; los tres últimos kilómetros se hicieron largos.`;
     register('chPred', (box, w) => {
-      const rows = [['Mi resultado real', mar.total, true], ['Modelo por pulso', bt.pred_hr], ['Fórmula de Riegel clásica', bt.pred_classic], ['Riegel ajustada a mí', bt.pred_personal]];
+      const rows = [['Tiempo real', mar.total, true], ['Por pulso', bt.pred_hr], ['Riegel clásica', bt.pred_classic], ['Riegel con mis marcas', bt.pred_personal]];
       const rh = 44, m = { t: 26, r: 70, b: 6, l: w < 560 ? 130 : 190 };
       const { g, iw } = frame(box, w, rows.length * rh + m.t + m.b, m);
       const lo = 3 * 3600, hi = 3.75 * 3600, x = lin(lo, hi, 0, iw);
@@ -760,10 +756,10 @@
       ['Fisiológico (pulso → ritmo)', `regresión de 6 semanas, a ${nf(bt.hr_ref)} lpm`, bt.pred_hr],
     ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${hms(r[2])}</td><td class="r">+${nf((r[2] / mar.total - 1) * 100, 1)} %</td></tr>`).join('') +
       `<tr><td><strong>Real</strong></td><td></td><td class="r hl">${hms(mar.total)}</td><td></td></tr>`;
-    $('btNote').innerHTML = `¿Por qué fallan? Las fórmulas basadas en marcas necesitan esfuerzos máximos, y mis "mejores marcas" previas salían de entrenamientos o del final de un triatlón: un sesgo de selección de los datos. El modelo por pulso, que usa cómo respondía mi corazón las 6 semanas previas, es el que menos falla. El resto lo explican la puesta a punto (frescura +${nf(mar.tsb, 0)}) y el efecto competición.`;
+    $('btNote').innerHTML = `Las fórmulas de Riegel necesitan marcas hechas a tope, y las mías salían de entrenos o de correr después de la bici, así que se quedan cortas. La predicción por pulso usa cómo respondía el corazón en las seis semanas anteriores y es la que menos falla. El resto supongo que es la descarga (llegué a +${nf(mar.tsb, 0)}) y el ambiente de carrera.`;
 
     // ---------- 5. IRONMAN ----------
-    $('f5Text').innerHTML = `Simulé el IRONMAN de Calella 20.000 veces a partir de mis tiempos reales. Con la forma de hoy, la marca más probable es <strong>${hms(IM.q_total[2], false)}</strong>: rozando el objetivo. La parte que más decide el resultado es la maratón final (explica el <strong>${nf(IM.variance_share['Carrera'] * 100, 0)} %</strong> de la incertidumbre), así que ahí está el trabajo de este año.`;
+    $('f5Text').innerHTML = `He simulado la carrera 20.000 veces partiendo de lo que hice en Gandia y en Toledo. Con la forma de ahora, el tiempo más probable es <strong>${hms(IM.q_total[2], false)}</strong> y bajo de 11 horas en 3 de cada 10 simulaciones. Casi toda la incertidumbre está en la maratón (un ${nf(IM.variance_share['Carrera'] * 100, 0)} %), así que es donde más margen tengo.`;
     register('chGauge', (box, w) => {
       const W0 = Math.min(240, w), H0 = W0 * .62, cx = W0 / 2, cy = W0 * .52, r = W0 * .42;
       const svg = el('svg', { viewBox: `0 0 ${W0} ${H0}`, height: H0, role: 'img', 'aria-label': `Probabilidad de bajar de 11 horas: ${nf(IM.p_sub11 * 100, 0)} %` }, box);
@@ -803,12 +799,12 @@
     const B = D.bests, b0 = B[0], bL = B[B.length - 1];
     const ftp = D.bike.ftp, sw = D.swim.filter(s => s.n >= 2), swBest = sw.reduce((a, s) => s.pace < a.pace ? s : a, sw[0]);
     $('facts').innerHTML = [
-      ['run', C.run, `${hms(bL['5 km'])}`, `mis mejores 5 km, dentro de un entreno (antes: ${hms(b0['5 km'])})`],
-      ['run', C.run, `${hms(bL['10 km'])}`, `mis mejores 10 km (antes: ${hms(b0['10 km'])})`],
-      ['bike', C.bike, `${ftp} <small>W</small>`, 'potencia que aguanto durante una hora en bici (FTP estimado)'],
-      ['bike', C.bike, `${D.bike.curve[0].w} <small>W</small>`, 'mi mejor sprint de 5 segundos'],
-      ['swim', C.swim, `${pace(swBest.pace / 60)} <small>/100 m</small>`, `mi mejor mes nadando (${MESL[+swBest.month.slice(5) - 1]}), con descansos incluidos`],
-      ['other', C.other, `${nf(M.km['Bici'] + M.km['Carrera'] + M.km['Natación'])} <small>km</small>`, 'recorridos nadando, pedaleando y corriendo'],
+      ['run', C.run, `${hms(bL['5 km'])}`, `mejores 5 km dentro de un entreno (en primavera, ${hms(b0['5 km'])})`],
+      ['run', C.run, `${hms(bL['10 km'])}`, `mejores 10 km (en primavera, ${hms(b0['10 km'])})`],
+      ['bike', C.bike, `${ftp} <small>W</small>`, 'FTP estimado, con el rodillo'],
+      ['bike', C.bike, `${D.bike.curve[0].w} <small>W</small>`, 'pico de potencia en 5 segundos'],
+      ['swim', C.swim, `${pace(swBest.pace / 60)} <small>/100 m</small>`, `ritmo medio en piscina en ${MESL[+swBest.month.slice(5) - 1]}, contando descansos`],
+      ['other', C.other, `${nf(M.km['Bici'] + M.km['Carrera'] + M.km['Natación'])} <small>km</small>`, 'entre agua, bici y carrera'],
     ].map(([ic, c, b, s]) => `<div class="fact reveal"><div class="ico-wrap" style="background:${c}">${icon(ic)}</div><b>${b}</b><span>${s}</span></div>`).join('');
 
     // ---------- render, responsive y animaciones ----------
