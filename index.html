@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root {
       --bg: #f7f6f3;
@@ -172,6 +173,33 @@
     .result .time.pb { color: #ff8a5c; }
     .sub { font-family: var(--display); font-size: 1.15rem; color: #fff; margin: 64px 0 24px; }
     .sub:first-of-type { margin-top: 0; }
+    .result[data-race] { cursor: pointer; transition: background .15s; }
+    .result[data-race]:hover { background: #171a21; }
+
+    /* Mapa de carreras */
+    .race-map-wrap { position: relative; border: 1px solid #262a33; border-radius: var(--radius); overflow: hidden; }
+    #raceMap { height: 460px; background: #0f1115; }
+    .map-legend { position: absolute; z-index: 500; left: 16px; bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .map-legend button { font: inherit; font-size: .8rem; font-weight: 600; color: #c8ccd4; background: #171a21e6; border: 1px solid #3a3f4b; border-radius: 999px; padding: 6px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .map-legend button[aria-pressed="false"] { opacity: .45; }
+    .map-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .pin { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #0f1115; box-shadow: 0 0 0 2px currentColor; background: currentColor; }
+    .pin.run { color: #ff8a5c; }
+    .pin.tri { color: #ff5a1f; }
+    .pin.next { color: #fff; background: transparent; border: 2px dashed #fff; box-shadow: none; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 #ffffff55; } 50% { box-shadow: 0 0 0 10px #ffffff00; } }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #171a21; color: #eceef2; border: 1px solid #262a33; box-shadow: 0 10px 30px #0008; }
+    .leaflet-popup-content { margin: 14px 18px; font-family: var(--body); }
+    .leaflet-popup-content .p-date { color: #9aa0ad; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+    .leaflet-popup-content .p-name { font-family: var(--display); font-weight: 700; font-size: 1.05rem; margin: 2px 0 4px; }
+    .leaflet-popup-content .p-time { font-family: var(--display); font-weight: 700; font-size: 1.6rem; color: #ff8a5c; }
+    .leaflet-popup-content .p-note { color: #9aa0ad; font-size: .82rem; }
+    .leaflet-container a.leaflet-popup-close-button { color: #9aa0ad; }
+    .leaflet-control-attribution { background: #0f1115cc !important; color: #5d6270; }
+    .leaflet-control-attribution a { color: #9aa0ad; }
+    .leaflet-bar a { background: #171a21; color: #eceef2; border-bottom-color: #262a33; }
+    .leaflet-bar a:hover { background: #262a33; }
+    @media (prefers-reduced-motion: reduce) { .pin.next { animation: none; } }
     .lab { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 40px; }
     .lab h3 { font-size: 1.9rem; margin-bottom: 12px; }
     .lab { align-items: start; }
@@ -462,10 +490,21 @@
 
         <h3 class="sub">Resultados</h3>
         <div class="results">
-          <div class="result reveal"><span class="date">oct. 2026</span><span class="race">Maratón de Toledo<small>42,2 km · ~300 m de desnivel positivo</small></span><span class="time pb">3h12</span></div>
-          <div class="result reveal"><span class="date">oct. 2026</span><span class="race">ICAN Gandia · Half Distance<small>Debut en media distancia · media maratón final en 1h41:17</small></span><span class="time pb">4h52:16</span></div>
-          <div class="result reveal"><span class="date">nov. 2025</span><span class="race">Maratón de Elche-Alicante<small>42,2 km · primer gran objetivo de maratón</small></span><span class="time">3h25</span></div>
-          <div class="result reveal"><span class="date">Olímpico</span><span class="race">Triatlón olímpico de Honrubia<small>Primer triatlón olímpico</small></span><span class="time">2h20:59</span></div>
+          <div class="result reveal" data-race="toledo"><span class="date">oct. 2026</span><span class="race">Maratón de Toledo<small>42,2 km · ~300 m de desnivel positivo</small></span><span class="time pb">3h12</span></div>
+          <div class="result reveal" data-race="gandia"><span class="date">oct. 2026</span><span class="race">ICAN Gandia · Half Distance<small>Debut en media distancia · media maratón final en 1h41:17</small></span><span class="time pb">4h52:16</span></div>
+          <div class="result reveal" data-race="elche"><span class="date">nov. 2025</span><span class="race">Maratón de Elche-Alicante<small>42,2 km · primer gran objetivo de maratón</small></span><span class="time">3h25</span></div>
+          <div class="result reveal" data-race="honrubia"><span class="date">Olímpico</span><span class="race">Triatlón olímpico de Honrubia<small>Primer triatlón olímpico</small></span><span class="time">2h20:59</span></div>
+        </div>
+
+        <h3 class="sub">Mapa de carreras</h3>
+        <p class="muted" style="max-width:40em;margin:-12px 0 20px;font-size:.92rem">Pulsa un punto, o un resultado de la lista, para ver la carrera.</p>
+        <div class="race-map-wrap reveal">
+          <div id="raceMap" role="region" aria-label="Mapa de las carreras de Joan"></div>
+          <div class="map-legend">
+            <button type="button" data-type="run" aria-pressed="true"><i style="background:#ff8a5c"></i>Maratón</button>
+            <button type="button" data-type="tri" aria-pressed="true"><i style="background:#ff5a1f"></i>Triatlón</button>
+            <button type="button" data-type="next" aria-pressed="true"><i style="border:2px dashed #fff"></i>Próximo reto</button>
+          </div>
         </div>
 
         <h3 class="sub">Lo que viene</h3>
@@ -586,7 +625,63 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
+    // ---------- Mapa de carreras ----------
+    // Para añadir una carrera: una entrada más aquí (y, si quieres, data-race="id" en su fila de resultados).
+    const RACES = [
+      { id: 'toledo',   type: 'run',  name: 'Maratón de Toledo',            date: 'oct. 2026', time: '3h12',    note: 'Mejor marca en maratón · ~300 m de desnivel', lat: 39.8628, lng: -4.0273 },
+      { id: 'gandia',   type: 'tri',  name: 'ICAN Gandia · Half Distance',  date: 'oct. 2026', time: '4h52:16', note: 'Debut en media distancia · media en 1h41:17',  lat: 38.9990, lng: -0.1580 },
+      { id: 'elche',    type: 'run',  name: 'Maratón de Elche-Alicante',    date: 'nov. 2025', time: '3h25',    note: 'Primer gran objetivo de maratón',              lat: 38.2669, lng: -0.6983 },
+      { id: 'honrubia', type: 'tri',  name: 'Triatlón olímpico de Honrubia', date: 'Olímpico', time: '2h20:59', note: 'Primer triatlón olímpico',                      lat: 39.6135, lng: -2.2797 },
+      { id: 'calella',  type: 'next', name: 'IRONMAN Calella-Barcelona',    date: '3 oct. 2027', time: 'sub-11 h', note: 'Objetivo · 3,8 km + 180 km + 42,2 km',      lat: 41.6136, lng: 2.6551 },
+    ];
+
+    if (window.L) {
+      const map = L.map('raceMap', { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+      const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+      L.tileLayer(ESRI + 'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 16, attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap'
+      }).addTo(map);
+      L.tileLayer(ESRI + 'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 }).addTo(map);
+
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const markers = {};
+      const groups = { run: L.layerGroup().addTo(map), tri: L.layerGroup().addTo(map), next: L.layerGroup().addTo(map) };
+      RACES.forEach(r => {
+        const icon = L.divIcon({ className: '', html: `<div class="pin ${r.type}"></div>`, iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -10] });
+        markers[r.id] = L.marker([r.lat, r.lng], { icon, title: r.name, keyboard: true })
+          .bindPopup(`<div class="p-date">${esc(r.date)}</div><div class="p-name">${esc(r.name)}</div><div class="p-time">${esc(r.time)}</div><div class="p-note">${esc(r.note)}</div>`)
+          .addTo(groups[r.type]);
+      });
+      const fitAll = () => map.fitBounds(L.latLngBounds(RACES.map(r => [r.lat, r.lng])), { padding: [50, 50] });
+      fitAll();
+      // Por si el mapa se pinta antes de tener su tamaño final
+      new ResizeObserver(() => map.invalidateSize()).observe(document.getElementById('raceMap'));
+
+      document.querySelectorAll('.map-legend button').forEach(b => b.addEventListener('click', () => {
+        const on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', on);
+        on ? groups[b.dataset.type].addTo(map) : groups[b.dataset.type].remove();
+      }));
+
+      document.querySelectorAll('.result[data-race]').forEach(row => {
+        row.tabIndex = 0;
+        const go = () => {
+          const m = markers[row.dataset.race];
+          if (!m) return;
+          const type = RACES.find(r => r.id === row.dataset.race).type;
+          groups[type].addTo(map);
+          document.querySelector(`.map-legend [data-type="${type}"]`).setAttribute('aria-pressed', 'true');
+          document.getElementById('raceMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          map.flyTo(m.getLatLng(), 10, { duration: 1.2 });
+          map.once('moveend', () => m.openPopup());
+        };
+        row.addEventListener('click', go);
+        row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      });
+    }
+
     // ---------- Configuración ----------
     const CONTACT_EMAIL = 'espasa35@gmail.com';
     // Próxima carrera para la cuenta atrás. Pon la fecha cuando tengas la inscripción,

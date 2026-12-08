@@ -1,1 +1,7 @@
 .DS_Store
+
+# Datos personales de entrenamiento (no publicar)
+*.zip
+*.fit
+*.fit.gz
+data_raw/
